@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>12·23 一周年快乐 · 从图书馆的小纸条到奔赴山海的一年</title>
+  <meta name="description" content="2025.12.23 — 2026.12.23，属于我们的一周年恋爱纪念册，兼致刚刚完成法硕二战的你。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Long+Cang&family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@300;400;500;600&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-theme-mood="sakura">
+  <!-- Full-screen Dynamic Romantic Canvas Background -->
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+  <div class="ambient-glow ambient-glow--1" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow--2" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow--3" aria-hidden="true"></div>
+  <div class="wish-lantern-layer" id="wishLanternLayer" aria-hidden="true"></div>
+
+  <!-- Minimalist Floating Glass Navigation -->
+  <header class="site-header" id="siteHeader">
+    <nav class="nav-pill" aria-label="主导航">
+      <a href="#hero" class="nav-brand">
+        <span class="brand-heart" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </span>
+        <span class="brand-text">12·23 一周年</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#library">图书馆序章</a></li>
+        <li><a href="#paper-note">那张纸条</a></li>
+        <li><a href="#graduation">毕业季</a></li>
+        <li><a href="#journeys">山河足迹</a></li>
+        <li><a href="#gallery">心动相册</a></li>
+        <li><a href="#finale">一周年信笺</a></li>
+      </ul>
+
+      <div class="nav-controls">
+        <button type="button" class="control-chip" id="moodToggle" title="切换动态背景氛围" aria-label="切换动态背景氛围">
+          <span class="mood-icon" id="moodIcon">🌸</span>
+          <span class="control-label" id="moodLabel">落樱</span>
+        </button>
+        <button type="button" class="control-chip" id="musicToggle" title="开启或关闭轻音乐盒" aria-label="开启或关闭轻音乐盒" aria-pressed="false">
+          <span class="music-bars" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
+          <span class="control-label" id="musicLabel">音乐盒</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         HERO SECTION
+    ========================================================== -->
+    <section class="hero section" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="hero-badge">
+            <span class="badge-dot"></span>
+            <span>致刚考完法硕二战的你 · 辛苦啦，今天只管开心</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="title-line">从图书馆的小纸条</span>
+            <span class="title-line title-accent">到奔赴山海的一年</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            始于 <strong>2025 年 12 月 23 日</strong> 那个去接水的下午。<br />
+            从那句温柔又勇敢的“同学，能不能认识一下？”开始，我们走过图书馆、毕业季、西安、乐山与哈尔滨，把寻常的 365 天，酿成了最甜的梦。
+          </p>
+
+          <!-- Live Anniversary Counter -->
+          <div class="timer-card" aria-live="polite">
+            <div class="timer-header">
+              <span class="timer-title">我们已经相识并相爱了</span>
+              <span class="timer-anniv-tag" id="annivStatusTag">一周年倒计时中 ♡</span>
+            </div>
+            <div class="timer-grid">
+              <div class="timer-unit">
+                <span class="timer-num" id="daysNum">362</span>
+                <span class="timer-label">天</span>
+              </div>
+              <span class="timer-sep">:</span>
+              <div class="timer-unit">
+                <span class="timer-num" id="hoursNum">00</span>
+                <span class="timer-label">时</span>
+              </div>
+              <span class="timer-sep">:</span>
+              <div class="timer-unit">
+                <span class="timer-num" id="minsNum">00</span>
+                <span class="timer-label">分</span>
+              </div>
+              <span class="timer-sep">:</span>
+              <div class="timer-unit">
+                <span class="timer-num" id="secsNum">00</span>
+                <span class="timer-label">秒</span>
+              </div>
+            </div>
+            <div class="timer-progress-wrap">
+              <div class="timer-progress-bar">
+                <div class="timer-progress-fill" id="yearProgressFill"></div>
+              </div>
+              <div class="timer-dates">
+                <span>2025.12.23 图书馆初遇</span>
+                <span>2026.12.23 一周年 ♡</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#paper-note" class="btn btn-primary">
+              <span>展开那张小纸条</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7"/>
+              </svg>
+            </a>
+            <a href="#finale" class="btn btn-soft">
+              <span>收下考完惊喜与信笺 ✨</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero Floating Polaroid Showcase -->
+        <div class="hero-visual reveal reveal-delay-1">
+          <div class="polaroid-collage">
+            <!-- Hand-drawn sparkle doodles -->
+            <svg class="doodle doodle-star-1" viewBox="0 0 40 40" width="34" height="34" fill="none" aria-hidden="true">
+              <path d="M20 3 C21 15 25 19 37 20 C25 21 21 25 20 37 C19 25 15 21 3 20 C15 19 19 15 20 3Z" fill="#F2B8C6" opacity="0.85"/>
+            </svg>
+            <svg class="doodle doodle-star-2" viewBox="0 0 40 40" width="24" height="24" fill="none" aria-hidden="true">
+              <path d="M20 4 C21 15 25 19 36 20 C25 21 21 25 20 36 C19 25 15 21 4 20 C15 19 19 15 20 4Z" fill="#E6BE8A" opacity="0.9"/>
+            </svg>
+            <svg class="doodle doodle-heart" viewBox="0 0 36 36" width="30" height="30" fill="none" aria-hidden="true">
+              <path d="M18 30 C18 30 5 21.5 5 12.5 C5 8.5 8 5.5 11.8 5.5 C14.5 5.5 16.8 7 18 9.2 C19.2 7 21.5 5.5 24.2 5.5 C28 5.5 31 8.5 31 12.5 C31 21.5 18 30 18 30Z" stroke="#E8839B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+
+            <!-- Polaroid Back Left: Lake Twilight -->
+            <figure class="polaroid hero-card hero-card--left" data-lightbox-id="lake-twilight" tabindex="0" role="button" aria-label="查看大图：湖畔晚风与温柔的你">
+              <span class="washi-tape washi-tape--blue"></span>
+              <div class="polaroid-img-wrap">
+                <img src="images/lake-twilight.jpg" alt="湖畔暮色里微笑的你" loading="eager" style="object-position: center 22%;" />
+              </div>
+              <figcaption class="polaroid-caption">暮色湖畔 🌙</figcaption>
+            </figure>
+
+            <!-- Polaroid Back Right: Graduation Flower Cap -->
+            <figure class="polaroid hero-card hero-card--right" data-lightbox-id="graduation-flower" tabindex="0" role="button" aria-label="查看大图：戴着花环学士帽的毕业小兔">
+              <span class="washi-tape washi-tape--gold"></span>
+              <div class="polaroid-img-wrap">
+                <img src="images/graduation-flower.jpg" alt="戴着鲜花学士帽和可爱手绘兔耳朵的毕业照" loading="eager" style="object-position: center 14%;" />
+              </div>
+              <figcaption class="polaroid-caption">毕业小兔 🎓</figcaption>
+            </figure>
+
+            <!-- Polaroid Front Center: Harbin Couple Selfie -->
+            <figure class="polaroid hero-card hero-card--center" data-lightbox-id="harbin-couple" tabindex="0" role="button" aria-label="查看大图：哈尔滨中央大街合照">
+              <span class="washi-tape washi-tape--pink"></span>
+              <div class="polaroid-img-wrap">
+                <img src="images/harbin-couple.jpg" alt="我们在哈尔滨中央大街欧式建筑前的甜蜜合照" loading="eager" style="object-position: center 35%;" />
+              </div>
+              <figcaption class="polaroid-caption">哈尔滨中央大街 · 和你贴贴 ♡</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-hint" aria-hidden="true">
+        <span>往下翻开我们的故事</span>
+        <div class="scroll-mouse">
+          <div class="scroll-wheel"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CHAPTER 1 · 图书馆的固定座位
+    ========================================================== -->
+    <section class="section chapter-section" id="library">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="chapter-tag">CHAPTER 01 · 序章</span>
+          <h2>图书馆里，坐了一整个学期的“老地方”</h2>
+          <p>有些心动没有轰轰烈烈的开场，它藏在翻书的沙沙声、暖黄的台灯下，和一整个学期的默契相望里。</p>
+        </div>
+
+        <div class="story-split">
+          <div class="story-media reveal">
+            <div class="story-photo-stack">
+              <figure class="polaroid story-photo-main" data-lightbox-id="library-nap" tabindex="0" role="button" aria-label="查看大图：图书馆里伏案小憩的你">
+                <span class="washi-tape washi-tape--kraft"></span>
+                <div class="polaroid-img-wrap">
+                  <img src="images/library-nap.jpg" alt="图书馆自习区趴在桌上小憩的你" loading="lazy" style="object-position: center 45%;" />
+                </div>
+                <figcaption class="polaroid-caption">
+                  <span>熟悉的图书馆自习位 · 累了就趴一会儿 zZz</span>
+                </figcaption>
+              </figure>
+
+              <figure class="polaroid story-photo-inset" data-lightbox-id="sweet-glance" tabindex="0" role="button" aria-label="查看大图：偷偷看你时的心动">
+                <div class="polaroid-img-wrap">
+                  <img src="images/sweet-glance.jpg" alt="单手托腮俏皮侧目微笑的你" loading="lazy" style="object-position: center 28%;" />
+                </div>
+                <figcaption class="polaroid-caption">悄悄注意到的那一刻 ♡</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="story-cards">
+            <article class="diary-card reveal">
+              <div class="diary-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                </svg>
+              </div>
+              <div class="diary-body">
+                <span class="diary-step">01 · 同频的日常</span>
+                <h3>不知不觉，坐成了一整个学期</h3>
+                <p>图书馆的座位那么多，偏偏我们每天都会不约而同地来到同一片区域。一开始只是余光里的彼此留意，时间久了，没看到你坐在老地方，反而会觉得今天少了点什么。</p>
+              </div>
+            </article>
+
+            <article class="diary-card reveal reveal-delay-1">
+              <div class="diary-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"/>
+                  <path d="M12 7v5l3 2"/>
+                </svg>
+              </div>
+              <div class="diary-body">
+                <span class="diary-step">02 · 藏在心底的克制</span>
+                <h3>看到考研资料的那天，我悄悄收起了念头</h3>
+                <p>其实我早就想找机会去了解你、向你要联系方式。直到有一天趁你去吃饭，我悄悄瞥见了你桌上的考研复习资料。那一刻我想：你正在全力备考，我绝对不能打扰你；而且考完研你很快就要毕业了，或许这段心动，只能悄悄留在图书馆里了。</p>
+              </div>
+            </article>
+
+            <article class="diary-card diary-card--highlight reveal reveal-delay-2">
+              <div class="diary-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                </svg>
+              </div>
+              <div class="diary-body">
+                <span class="diary-step">03 · 意想不到的双向奔赴</span>
+                <h3>原来，你也在等考完的那一天</h3>
+                <p>我以为故事还没开始就要散场，却完全没想到——考完研后的那个下午，你竟然特意在图书馆里等了我整整一下午，只为亲手递出那张改变我们这一年的小纸条。</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CHAPTER 2 · INTERACTIVE FOLDED PAPER NOTE (12月23日)
+    ========================================================== -->
+    <section class="section note-section" id="paper-note">
+      <div class="container">
+        <div class="note-showcase-card reveal">
+          <div class="note-meta">
+            <span class="chapter-tag">CHAPTER 02 · 心动瞬间</span>
+            <span class="note-date-pill">2025 · 12 · 23 · 图书馆饮水处</span>
+          </div>
+
+          <h2 class="note-heading">我去接水的时候，你从身后递来了一张纸条</h2>
+          <p class="note-desc">
+            考完研之后，你在图书馆等了我整整一下午。在我转身去接水的那一刻，这张小小的纸条突然出现在眼前，让我又惊又喜，心里瞬间开满了花。
+          </p>
+
+          <!-- Interactive 3D Foldable Note -->
+          <div class="paper-note-stage">
+            <div class="paper-note-wrapper" id="paperNote" role="button" tabindex="0" aria-expanded="false" aria-label="点击展开12月23日图书馆小纸条">
+              <!-- Closed folded cover -->
+              <div class="note-flap">
+                <div class="note-flap-front">
+                  <div class="note-fold-line"></div>
+                  <div class="note-sticker-seal">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+                      <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                  </div>
+                  <p class="note-cover-hint">折得整整齐齐的一张小纸条</p>
+                  <span class="note-tap-pill">✨ 点击轻轻展开 ✨</span>
+                </div>
+                <div class="note-flap-back"></div>
+              </div>
+
+              <!-- Unfolded interior paper -->
+              <div class="note-inside">
+                <div class="note-paper-lines" aria-hidden="true"></div>
+                <div class="note-paper-content">
+                  <span class="note-paper-header">2025年12月23日 · 晴 · 图书馆</span>
+                  <blockquote class="note-handwriting" id="noteHandwriting">
+                    “同学，能不能认识一下？”
+                  </blockquote>
+                  <p class="note-subnote">—— 那天你等了一整个下午，换来了我们一整年的欢喜</p>
+
+                  <div class="note-reply-area">
+                    <button type="button" class="btn-stamp" id="stampReplyBtn">
+                      <span>回复：当然可以，想认识你一辈子 ♡</span>
+                    </button>
+                    <div class="love-stamp" id="loveStamp" aria-hidden="true">
+                      <span>已盖章</span>
+                      <strong>故事开始</strong>
+                      <small>2025.12.23</small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="note-mini-controls">
+            <button type="button" class="text-link-btn" id="toggleNoteBtn">展开 / 折起小纸条</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CHAPTER 3 · 毕业季
+    ========================================================== -->
+    <section class="section chapter-section" id="graduation">
+      <div class="container">
+        <div class="grad-grid">
+          <div class="grad-copy reveal">
+            <span class="chapter-tag">CHAPTER 03 · 毕业季</span>
+            <h2>我曾怕毕业是告别，却没想到你是留在我身边的光</h2>
+            <p class="grad-lead">
+              曾经在图书馆里偷偷担心过：“人家马上要毕业了，这段关系大概没什么戏了吧。”
+            </p>
+            <p class="grad-text">
+              可当盛夏真的来临时，我正站在你对面，看着穿着素雅旗袍、戴着亲手点缀鲜花的学士帽的你，站在画满小星星和兔耳朵的黑板前笑得那么灿烂。那一刻我无比庆幸：毕业没有把我们带往不同的方向，而是让我们拥有了更多并肩看世界的日子。
+            </p>
+            <div class="grad-quote-chip">
+              <span class="quote-spark">✦</span>
+              <span>黑板上的兔耳朵和星星很可爱，但最闪耀的，一直都是镜头里的你。</span>
+            </div>
+          </div>
+
+          <div class="grad-visuals reveal reveal-delay-1">
+            <figure class="polaroid grad-main-card" data-lightbox-id="graduation-flower" tabindex="0" role="button" aria-label="查看大图：毕业花环学士帽">
+              <span class="washi-tape washi-tape--pink"></span>
+              <div class="polaroid-img-wrap polaroid-img-wrap--tall">
+                <img src="images/graduation-flower.jpg" alt="戴着鲜花学士帽站在画有星星和兔耳朵白板前的毕业照" loading="lazy" style="object-position: center 12%;" />
+              </div>
+              <figcaption class="polaroid-caption">盛夏毕业礼 · 闪闪发光的小兔同学 🎓✨</figcaption>
+            </figure>
+
+            <figure class="polaroid grad-side-card" data-lightbox-id="campus-steps" tabindex="0" role="button" aria-label="查看大图：校园绿荫台阶">
+              <span class="washi-tape washi-tape--sage"></span>
+              <div class="polaroid-img-wrap">
+                <img src="images/campus-steps.jpg" alt="在绿树成荫的校园湖边石阶上坐着的你" loading="lazy" style="object-position: center 22%;" />
+              </div>
+              <figcaption class="polaroid-caption">绿荫石阶与微风 🍃</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CHAPTER 4 · 山河足迹（西安 · 乐山 · 哈尔滨）
+    ========================================================== -->
+    <section class="section journeys-section" id="journeys">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="chapter-tag">CHAPTER 04 · 奔赴山海</span>
+          <h2>这一年，我们把脚步印在了这些城市</h2>
+          <p>只要身边是你，坐大巴、赶高铁、穿梭在陌生街头吃热乎乎的小吃，每一公里都是浪漫的纪念。</p>
+        </div>
+
+        <!-- Cute City Route Tracker -->
+        <div class="route-ribbon reveal" role="navigation" aria-label="旅行足迹快捷导航">
+          <a href="#trip-xian" class="route-stop is-active" data-stop="xian">
+            <span class="stop-emoji">🏮</span>
+            <span class="stop-name">西安</span>
+            <span class="stop-sub">长安烟火</span>
+          </a>
+          <span class="route-dash" aria-hidden="true"></span>
+          <a href="#trip-leshan" class="route-stop" data-stop="leshan">
+            <span class="stop-emoji">🌊</span>
+            <span class="stop-name">乐山</span>
+            <span class="stop-sub">晚风寻味</span>
+          </a>
+          <span class="route-dash" aria-hidden="true"></span>
+          <a href="#trip-harbin" class="route-stop" data-stop="harbin">
+            <span class="stop-emoji">❄️</span>
+            <span class="stop-name">哈尔滨</span>
+            <span class="stop-sub">中央大街</span>
+          </a>
+          <span class="route-dash" aria-hidden="true"></span>
+          <span class="route-stop route-stop--future">
+            <span class="stop-emoji">✈️</span>
+            <span class="stop-name">下一站</span>
+            <span class="stop-sub">未完待续 ♡</span>
+          </span>
+        </div>
+
+        <div class="postcards-list">
+          <!-- POSTCARD 1: XI'AN -->
+          <article class="postcard reveal" id="trip-xian">
+            <div class="postcard-stripe" aria-hidden="true"></div>
+            <div class="postcard-body">
+              <div class="postcard-photos postcard-photos--landscape">
+                <figure class="postcard-frame postcard-frame--primary" data-lightbox-id="xian-bus" tabindex="0" role="button" aria-label="查看大图：西安公交窗边的睡颜">
+                  <img src="images/xian-bus.jpg" alt="在西安公交车窗边安心睡着的你，窗外是西安特色面食菠菜面招牌" loading="lazy" />
+                  <span class="photo-corner-tag">西安街头 · 窗外是菠菜面</span>
+                </figure>
+                <figure class="postcard-frame postcard-frame--secondary" data-lightbox-id="train-shoulder" tabindex="0" role="button" aria-label="查看大图：旅途中靠在肩膀上小憩的合照">
+                  <img src="images/train-shoulder.jpg" alt="旅途车厢里你靠在我肩膀上安心熟睡的合照" loading="lazy" />
+                  <span class="photo-corner-tag">旅途专属枕头 ♡</span>
+                </figure>
+              </div>
+
+              <div class="postcard-info">
+                <div class="stamp-row">
+                  <div class="postage-stamp postage-stamp--terracotta">
+                    <span class="stamp-city">XI'AN</span>
+                    <span class="stamp-cn">西安</span>
+                    <span class="stamp-mark">AIR MAIL</span>
+                  </div>
+                  <div class="postmark" aria-hidden="true">
+                    <span>LOVE EXPRESS</span>
+                    <strong>01 · 长安</strong>
+                  </div>
+                </div>
+
+                <h3>西安 · 窗外是长安烟火，肩头是安心睡颜</h3>
+                <p>
+                  晃晃悠悠的大巴穿过西安老街，窗外闪过“西安特色面食·菠菜面”的招牌，而你靠在窗边、又在车厢里歪在我肩上睡得香甜。走过那么多热闹的景点，最让我心动舍不得删的，反而是你一路上毫无防备依赖我的样子。
+                </p>
+                <div class="postcard-tags">
+                  <span># 菠菜面街景</span>
+                  <span># 专属移动靠枕</span>
+                  <span># 一起看古城</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- POSTCARD 2: LESHAN -->
+          <article class="postcard postcard--reverse reveal" id="trip-leshan">
+            <div class="postcard-stripe postcard-stripe--blue" aria-hidden="true"></div>
+            <div class="postcard-body">
+              <div class="postcard-photos postcard-photos--portrait-pair">
+                <figure class="postcard-frame" data-lightbox-id="lake-twilight" tabindex="0" role="button" aria-label="查看大图：水畔蓝调时刻微笑的你">
+                  <img src="images/lake-twilight.jpg" alt="傍晚蓝调时刻在湖畔微笑的你" loading="lazy" style="object-position: center 22%;" />
+                  <span class="photo-corner-tag">江畔暮色微风</span>
+                </figure>
+                <figure class="postcard-frame" data-lightbox-id="foodie-wrap" tabindex="0" role="button" aria-label="查看大图：认真干饭的幸福侧脸">
+                  <img src="images/foodie-wrap.jpg" alt="大口吃着美味卷饼的开心侧脸" loading="lazy" style="object-position: center 35%;" />
+                  <span class="photo-corner-tag">快乐干饭瞬间 🥢</span>
+                </figure>
+              </div>
+
+              <div class="postcard-info">
+                <div class="stamp-row">
+                  <div class="postage-stamp postage-stamp--lake">
+                    <span class="stamp-city">LESHAN</span>
+                    <span class="stamp-cn">乐山</span>
+                    <span class="stamp-mark">MEMORY</span>
+                  </div>
+                  <div class="postmark" aria-hidden="true">
+                    <span>LOVE EXPRESS</span>
+                    <strong>02 · 嘉州</strong>
+                  </div>
+                </div>
+
+                <h3>乐山 · 晚风温柔，烟火人间最好吃</h3>
+                <p>
+                  去乐山当然要从街头吃到巷尾！看你认真卷起美食大口满足的模样，比任何攻略都治愈。傍晚微凉的水风轻轻吹过柳梢，暮色映在平静的湖面上，你穿着米白色卫衣回头对我微笑——那一刻，全世界的温柔都落在你眉眼之间。
+                </p>
+                <div class="postcard-tags">
+                  <span># 快乐干饭搭子</span>
+                  <span># 蓝调晚风</span>
+                  <span># 吃不完的美味</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- POSTCARD 3: HARBIN -->
+          <article class="postcard reveal" id="trip-harbin">
+            <div class="postcard-stripe postcard-stripe--gold" aria-hidden="true"></div>
+            <div class="postcard-body">
+              <div class="postcard-photos postcard-photos--portrait-pair">
+                <figure class="postcard-frame" data-lightbox-id="harbin-couple" tabindex="0" role="button" aria-label="查看大图：哈尔滨中央大街欧式建筑前合照">
+                  <img src="images/harbin-couple.jpg" alt="在哈尔滨中央大街俄罗斯风情建筑前的甜蜜合影" loading="lazy" style="object-position: center 32%;" />
+                  <span class="photo-corner-tag">中央大街 · Алёнка</span>
+                </figure>
+                <figure class="postcard-frame" data-lightbox-id="plaid-smile" tabindex="0" role="button" aria-label="查看大图：晴朗蓝格子的甜美微笑">
+                  <img src="images/plaid-smile.jpg" alt="穿着蓝白格子上衣清澈微笑的近照" loading="lazy" style="object-position: center 22%;" />
+                  <span class="photo-corner-tag">闪闪发光的你 ✨</span>
+                </figure>
+              </div>
+
+              <div class="postcard-info">
+                <div class="stamp-row">
+                  <div class="postage-stamp postage-stamp--gold">
+                    <span class="stamp-city">HARBIN</span>
+                    <span class="stamp-cn">哈尔滨</span>
+                    <span class="stamp-mark">ROMANCE</span>
+                  </div>
+                  <div class="postmark" aria-hidden="true">
+                    <span>LOVE EXPRESS</span>
+                    <strong>03 · 冰城</strong>
+                  </div>
+                </div>
+
+                <h3>哈尔滨 · 欧式老街与贴近镜头的浪漫</h3>
+                <p>
+                  一起奔赴远方的哈尔滨，站在中央大街金黄色的俄式建筑前，身后是暖暖的灯火和可爱的“Алёнка”招牌。你托着下巴靠在我身旁，镜头里装下的是半张偷笑的我、和一整张可爱到犯规的你。走过山南水北，最喜欢的目的地永远叫“和你一起”。
+                </p>
+                <div class="postcard-tags">
+                  <span># 中央大街打卡</span>
+                  <span># 甜甜的蓝白格</span>
+                  <span># 最爱合照之一</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CHAPTER 5 · 心动记忆相册 (CURATED POLAROID WALL)
+    ========================================================== -->
+    <section class="section gallery-section" id="gallery">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="chapter-tag">CHAPTER 05 · 纪念相册</span>
+          <h2>藏在四季与琐碎里的温柔碎片</h2>
+          <p>每一张照片背后，都是我想永久珍藏的心跳。点击任意照片可以放大查看，也可以点亮小爱心 ♡</p>
+        </div>
+
+        <div class="gallery-filters reveal" role="tablist" aria-label="按回忆分类筛选照片">
+          <button type="button" class="filter-pill is-active" data-filter="all" role="tab" aria-selected="true">全部回忆 (13)</button>
+          <button type="button" class="filter-pill" data-filter="couple" role="tab" aria-selected="false">甜蜜合照</button>
+          <button type="button" class="filter-pill" data-filter="travel" role="tab" aria-selected="false">旅途足迹</button>
+          <button type="button" class="filter-pill" data-filter="campus" role="tab" aria-selected="false">图书馆与毕业</button>
+          <button type="button" class="filter-pill" data-filter="daily" role="tab" aria-selected="false">可爱日常</button>
+        </div>
+
+        <div class="polaroid-wall" id="polaroidWall">
+          <!-- Dynamically populated & hydrated by script.js so gallery & lightbox stay 100% synced -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CHAPTER 6 · 致刚考完法硕二战的你 & 一周年信笺
+    ========================================================== -->
+    <section class="section finale-section" id="finale">
+      <div class="container">
+        <!-- Exam Celebration Banner -->
+        <div class="exam-celebration-card reveal">
+          <div class="exam-emblem" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="54" height="54" fill="none">
+              <circle cx="32" cy="32" r="29" fill="#FFF4F6" stroke="#F0B5C4" stroke-width="1.5" stroke-dasharray="4 4"/>
+              <!-- Minimalist cute scales of justice + star for 法硕 -->
+              <path d="M32 15v32M21 47h22" stroke="#D98B9E" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M18 23h28" stroke="#D98B9E" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M18 23l-5 11a5 5 0 0 0 10 0l-5-11zM46 23l-5 11a5 5 0 0 0 10 0l-5-11z" stroke="#D9A76A" stroke-width="1.8" fill="#FFFBF5" stroke-linejoin="round"/>
+              <circle cx="32" cy="14" r="3" fill="#E8839B"/>
+            </svg>
+          </div>
+
+          <span class="chapter-tag">SPECIAL TRIBUTE · 17:00 交卷快乐</span>
+          <h2>致刚刚考完法硕二战的你：辛苦啦，你真的超棒！</h2>
+          <p class="exam-message">
+            五点多走出考场的那一刻，漫长又不易的法硕二战终于画上了圆满的句号。<br />
+            这一年里，我看过你为梦想埋头苦读的坚定，也心疼你趴在桌上补觉的疲惫。所有的坚持都值得被温柔以待——从今晚开始，把厚重的专业书和所有焦虑通通放一边，好好睡个懒觉、吃顿大餐，剩下的好运和上岸通知，我们一起满怀期待地等它到来！
+          </p>
+
+          <div class="wish-action-row">
+            <button type="button" class="btn btn-celebrate" id="celebrateBtn">
+              <span>✨ 放飞法硕上岸祈愿 · 点亮一周年烟花 ✨</span>
+            </button>
+            <p class="wish-counter-text" id="wishCounterText">点一下按钮，为你的法硕二战和我们的一周年放飞满屏浪漫祈愿 ♡</p>
+          </div>
+        </div>
+
+        <!-- Interactive Wax-Sealed Love Letter Envelope -->
+        <div class="letter-stage reveal">
+          <div class="letter-stage-header">
+            <span class="chapter-tag">CHAPTER 06 · 纪念信笺</span>
+            <h2>写给你的一周年情书</h2>
+            <p>轻触火漆印章，拆开这封只在 12 月 23 日为你准备的信。</p>
+          </div>
+
+          <div class="envelope-container" id="envelopeContainer">
+            <div class="envelope" id="loveEnvelope" role="button" tabindex="0" aria-expanded="false" aria-label="点击拆开一周年纪念信封">
+              <div class="envelope-back"></div>
+              <div class="envelope-flap"></div>
+              <div class="envelope-pocket"></div>
+              <div class="wax-seal" id="waxSeal">
+                <span>12·23</span>
+              </div>
+              <p class="envelope-prompt" id="envelopePrompt">点击火漆印章 · 拆开信笺 💌</p>
+            </div>
+
+            <article class="letter-sheet" id="letterSheet" aria-hidden="true">
+              <div class="letter-paper">
+                <div class="letter-top-ornament" aria-hidden="true">✿ &nbsp; 2025.12.23 — 2026.12.23 &nbsp; ✿</div>
+                <h3 class="letter-salutation">亲爱的你：</h3>
+                <p>一周年快乐！还有，法硕二战考完快乐！</p>
+                <p>
+                  回头看看这一年，真的像一场很温柔、很幸运的电影。刚认识你之前，我们在图书馆里坐了一整个学期的老地方。那时候我偷偷留意着你，却在看到你桌上考研资料的那天，因为怕打扰你的未来而把喜欢藏进了心里。
+                </p>
+                <p>
+                  我永远都忘不了去年 12 月 23 号的那个下午。你考完研后在图书馆等了我一下午，在我去接水的时候，从身后递给我那张写着“同学，能不能认识一下？”的小纸条。那一瞬间的惊讶和心动，足够我珍藏一辈子。
+                </p>
+                <p>
+                  谢谢你勇敢地走向了我，才让我们有了后来那么多闪闪发光的日子：见证你戴着花环学士帽毕业的灿烂，一起坐车穿梭在西安街头看菠菜面招牌、靠在我肩膀上打盹，在乐山吹着晚风大口吃遍美食，又一起站在哈尔滨中央大街留下最爱的合影。
+                </p>
+                <p>
+                  刚刚五点多你结束了法硕二战的最后一场考试。这一路走来你付出了多少汗水与坚持，我都看在眼里、疼在心里。不管未来走向哪里，我都会一直站在你身边——做你最安心的依靠、最合拍的旅伴，陪你去更多没去过的城市，吃更多好吃的，拍更多可爱的照片。
+                </p>
+                <p class="letter-closing-highlight">
+                  第一年很甜，但我们的故事才刚刚写完序章。<br />
+                  以后的每一个 12 月 23 日，我都想继续牵着你的手一起过。
+                </p>
+                <div class="letter-signature">
+                  <span class="sig-line">永远偏爱你的“图书馆同学”</span>
+                  <span class="sig-date">写于我们的一周年 · 2026.12.23 ♡</span>
+                </div>
+                <button type="button" class="letter-close-btn" id="closeLetterBtn">轻轻收起信笺</button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Romantic Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-heart-line" aria-hidden="true">
+        <span></span>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+        <span></span>
+      </div>
+      <p class="footer-main">2025.12.23 — Forever · 我们的第一年，未完待续</p>
+      <p class="footer-sub">愿你法硕顺遂上岸，愿我们岁岁年年，永远热恋如初 ✨</p>
+    </div>
+  </footer>
+
+  <!-- Cute Floating Palm-Sized Chibi Companion -->
+  <div class="chibi-companion" id="chibiCompanion">
+    <div class="chibi-bubble" id="chibiBubble" role="status" aria-live="polite">
+      <p id="chibiBubbleText">点点我，收下悄悄话 ♡</p>
+    </div>
+    <button type="button" class="chibi-btn" id="chibiBtn" aria-label="点击掌心小可爱弹出甜甜悄悄话">
+      <img src="images/chibi-palm.jpg" alt="掌心小恶魔可爱Q版形象" />
+      <span class="chibi-ring" aria-hidden="true"></span>
+    </button>
+  </div>
+
+  <!-- Full-Screen Photo Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+    <div class="lightbox-content">
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="关闭大图">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="上一张照片">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 18l-6-6 6-6"/>
+        </svg>
+      </button>
+
+      <figure class="lightbox-figure">
+        <div class="lightbox-img-shell">
+          <img id="lightboxImg" src="" alt="" />
+        </div>
+        <figcaption class="lightbox-meta">
+          <div class="lightbox-meta-top">
+            <span class="lightbox-tag" id="lightboxTag"></span>
+            <span class="lightbox-counter" id="lightboxCounter"></span>
+          </div>
+          <h3 id="lightboxTitle"></h3>
+          <p id="lightboxDesc"></p>
+        </figcaption>
+      </figure>
+
+      <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="下一张照片">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 18l6-6-6-6"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
