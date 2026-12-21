@@ -709,19 +709,22 @@ main, header, footer {
 
 .music-close-btn {
   flex-shrink: 0;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  color: var(--ink-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 0.28rem 0.62rem;
+  border-radius: var(--radius-pill);
+  background: var(--rose-soft);
+  color: var(--rose-deep);
+  font-size: 0.74rem;
+  font-weight: 500;
   align-self: flex-start;
-  transition: background 0.2s ease, color 0.2s ease;
+  transition: background 0.2s ease, transform 0.2s ease;
 }
 
 .music-close-btn:hover {
-  background: var(--rose-soft);
-  color: var(--rose-deep);
+  background: #fbd9e3;
+  transform: translateY(-1px);
 }
 
 .music-lyric-quote {
@@ -753,11 +756,15 @@ main, header, footer {
 }
 
 .music-bg-hint {
-  margin-top: 0.62rem;
-  font-size: 0.72rem;
-  color: var(--ink-muted);
+  margin-top: 0.68rem;
+  padding: 0.45rem 0.72rem;
+  border-radius: 10px;
+  background: rgba(253, 232, 238, 0.58);
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--rose-deep);
   text-align: center;
-  line-height: 1.45;
+  line-height: 1.5;
 }
 
 .music-progress-row {

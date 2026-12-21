@@ -875,7 +875,7 @@
     if (musicNativeStage) musicNativeStage.hidden = isBili;
     if (musicBgHint) {
       musicBgHint.textContent = isBili
-        ? '🔁 已开启自动循环；如手机浏览器未自动出声，点一下画面中央 ▶ 即可，收起面板后音乐会继续循环伴随 ♡'
+        ? '👆 轻点上方画面中央 ▶ 开启《Blue Bird》原唱，点右上角「收起」后音乐会继续在后台循环伴随 ♡'
         : '🔁 正在循环播放本地原声曲目，收起面板后音乐会继续播放 ♡';
     }
 
@@ -940,16 +940,26 @@
     if (withMusic) {
       musicActivated = true;
       musicBox.startAutoplayLoop();
+      // For cross-origin Bilibili embeds, open the player drawer right away so mobile users can tap ▶ effortlessly
+      if (musicBox.currentTrack && musicBox.currentTrack.type === 'bilibili') {
+        setDrawerOpen(true);
+      }
       spawnFireworkExplosion(width * 0.5, height * 0.32);
     }
   }
 
   if (welcomeEnterMusicBtn) {
-    welcomeEnterMusicBtn.addEventListener('click', () => dismissWelcome(true));
+    welcomeEnterMusicBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      dismissWelcome(true);
+    });
   }
 
   if (welcomeEnterQuietBtn) {
-    welcomeEnterQuietBtn.addEventListener('click', () => dismissWelcome(false));
+    welcomeEnterQuietBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      dismissWelcome(false);
+    });
   }
 
   musicBox.onChange(renderMusicPlayerUI);
