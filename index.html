@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>12·23 一周年快乐 · 从图书馆的小纸条到奔赴山海的一年</title>
-  <meta name="description" content="2025.12.23 — 2026.12.23，属于我们的一周年恋爱纪念册，兼致刚刚完成法硕二战的你。" />
+  <meta name="description" content="2025.12.23 — 2026.12.23，属于我们的一周年恋爱纪念册，致刚刚考完法硕的宝宝。" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Long+Cang&family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@300;400;500;600&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -17,6 +17,27 @@
   <div class="ambient-glow ambient-glow--2" aria-hidden="true"></div>
   <div class="ambient-glow ambient-glow--3" aria-hidden="true"></div>
   <div class="wish-lantern-layer" id="wishLanternLayer" aria-hidden="true"></div>
+
+  <!-- Romantic 1-Tap Welcome Gate (unlocks autoplay & loop music cleanly) -->
+  <div class="welcome-overlay" id="welcomeOverlay" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+    <div class="welcome-card">
+      <div class="welcome-seal" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+      </div>
+      <span class="welcome-date">2025.12.23 — 2026.12.23</span>
+      <h2 class="welcome-title" id="welcomeTitle">写给宝宝的一周年纪念册</h2>
+      <p class="welcome-sub">
+        专属背景音乐《Blue Bird》已就绪<br />
+        点一下，伴着音乐一起翻开我们的这一年 ♡
+      </p>
+      <button type="button" class="btn btn-primary welcome-enter-btn" id="welcomeEnterMusicBtn">
+        <span>🎵 开启循环音乐 · 进入纪念册 ♡</span>
+      </button>
+      <button type="button" class="welcome-mute-btn" id="welcomeEnterQuietBtn">先静静翻看</button>
+    </div>
+  </div>
 
   <!-- Minimalist Floating Glass Navigation -->
   <header class="site-header" id="siteHeader">
@@ -56,95 +77,95 @@
 
   <!-- Expandable Pastel Original-Song Music Box Drawer (outside fixed header for clean iframe compositing) -->
   <aside class="music-drawer" id="musicDrawer" aria-hidden="true" aria-label="浪漫音乐盒歌单">
-      <div class="music-drawer-top">
-        <div class="vinyl-disc" id="vinylDisc" aria-hidden="true">
-          <div class="vinyl-grooves"></div>
-          <div class="vinyl-label">
-            <img src="images/harbin-couple.jpg" alt="" />
-          </div>
-          <span class="vinyl-spindle"></span>
+    <div class="music-drawer-top">
+      <div class="vinyl-disc" id="vinylDisc" aria-hidden="true">
+        <div class="vinyl-grooves"></div>
+        <div class="vinyl-label">
+          <img src="images/harbin-couple.jpg" alt="" />
         </div>
+        <span class="vinyl-spindle"></span>
+      </div>
 
-        <div class="music-now-meta">
-          <span class="music-badge" id="musicModeBadge">原唱完整版</span>
-          <h3 class="music-track-title" id="musicTrackTitle">Blue Bird</h3>
-          <p class="music-track-artist" id="musicTrackArtist">丁当 (Della) · 《半是蜜糖半是伤》插曲</p>
-        </div>
+      <div class="music-now-meta">
+        <span class="music-badge" id="musicModeBadge">原唱循环</span>
+        <h3 class="music-track-title" id="musicTrackTitle">Blue Bird（原唱完整版）</h3>
+        <p class="music-track-artist" id="musicTrackArtist">丁当 (Della) · 《半是蜜糖半是伤》插曲</p>
+      </div>
 
-        <button type="button" class="music-close-btn" id="musicDrawerClose" title="收起面板（音乐继续播放）" aria-label="收起音乐盒">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <path d="M18 6L6 18M6 6l12 12"/>
+      <button type="button" class="music-close-btn" id="musicDrawerClose" title="收起面板（音乐继续循环播放）" aria-label="收起音乐盒">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <p class="music-lyric-quote" id="musicLyricQuote">✦ “Blue bird singing in the tree · 倒数三二一，向宝宝奔赴”</p>
+
+    <!-- Official Embedded Original Player (Bilibili with Autoplay + Auto-Loop) -->
+    <div class="music-embed-stage" id="musicEmbedStage">
+      <iframe
+        id="musicEmbedFrame"
+        class="music-embed-frame"
+        src=""
+        title="Blue Bird 官方外链播放器"
+        allow="autoplay; fullscreen"
+        allowfullscreen
+        referrerpolicy="no-referrer"
+      ></iframe>
+    </div>
+
+    <!-- Native Audio Controls (shown when playing local/manifest MP3/M4A files) -->
+    <div class="music-native-stage" id="musicNativeStage" hidden>
+      <div class="music-progress-row">
+        <span class="music-time" id="musicCurrentTime">0:00</span>
+        <input type="range" class="music-seek" id="musicSeek" min="0" max="100" value="0" aria-label="播放进度" />
+        <span class="music-time" id="musicDuration">0:00</span>
+      </div>
+
+      <div class="music-controls-row">
+        <button type="button" class="player-icon-btn" id="musicPrevBtn" aria-label="上一首">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+            <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/>
           </svg>
         </button>
-      </div>
 
-      <p class="music-lyric-quote" id="musicLyricQuote">✦ “Blue bird singing in the tree · 倒数三二一，向你奔赴”</p>
+        <button type="button" class="player-play-btn" id="musicPlayBtn" aria-label="播放或暂停">
+          <svg class="icon-play" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+          <svg class="icon-pause" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+            <path d="M6 19h4V5H6zm8-14v14h4V5z"/>
+          </svg>
+        </button>
 
-      <!-- Official Embedded Original Player (Bilibili) -->
-      <div class="music-embed-stage" id="musicEmbedStage">
-        <iframe
-          id="musicEmbedFrame"
-          class="music-embed-frame"
-          src=""
-          title="Blue Bird 官方外链播放器"
-          allow="autoplay; fullscreen"
-          allowfullscreen
-          referrerpolicy="no-referrer"
-        ></iframe>
-      </div>
+        <button type="button" class="player-icon-btn" id="musicNextBtn" aria-label="下一首">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+            <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>
+          </svg>
+        </button>
 
-      <!-- Native Audio Controls (shown when playing local/manifest MP3/M4A files) -->
-      <div class="music-native-stage" id="musicNativeStage" hidden>
-        <div class="music-progress-row">
-          <span class="music-time" id="musicCurrentTime">0:00</span>
-          <input type="range" class="music-seek" id="musicSeek" min="0" max="100" value="0" aria-label="播放进度" />
-          <span class="music-time" id="musicDuration">0:00</span>
-        </div>
-
-        <div class="music-controls-row">
-          <button type="button" class="player-icon-btn" id="musicPrevBtn" aria-label="上一首">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-              <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/>
-            </svg>
-          </button>
-
-          <button type="button" class="player-play-btn" id="musicPlayBtn" aria-label="播放或暂停">
-            <svg class="icon-play" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-              <path d="M8 5v14l11-7z"/>
-            </svg>
-            <svg class="icon-pause" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-              <path d="M6 19h4V5H6zm8-14v14h4V5z"/>
-            </svg>
-          </button>
-
-          <button type="button" class="player-icon-btn" id="musicNextBtn" aria-label="下一首">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-              <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>
-            </svg>
-          </button>
-
-          <div class="music-volume-wrap">
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
-              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
-            </svg>
-            <input type="range" class="music-volume" id="musicVolume" min="0" max="100" value="80" aria-label="音量" />
-          </div>
+        <div class="music-volume-wrap">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+          </svg>
+          <input type="range" class="music-volume" id="musicVolume" min="0" max="100" value="80" aria-label="音量" />
         </div>
       </div>
+    </div>
 
-      <p class="music-bg-hint" id="musicBgHint">✨ 点画面中央 ▶ 播放原曲，点右上角 × 收起后音乐会继续在后台伴随浏览 ♡</p>
+    <p class="music-bg-hint" id="musicBgHint">🔁 已开启单曲循环；如手机浏览器未自动出声，点一下画面中央 ▶ 即可，收起面板后也会继续循环伴随 ♡</p>
 
-      <div class="music-playlist-header">
-        <span>原声歌单</span>
-        <label class="music-upload-chip" title="从本机选择 MP3 / M4A 歌曲加入歌单">
-          <input type="file" id="musicFileInput" accept="audio/*" multiple hidden />
-          <span>＋ 导入本地 MP3</span>
-        </label>
-      </div>
+    <div class="music-playlist-header">
+      <span>原声歌单 · 自动循环</span>
+      <label class="music-upload-chip" title="从本机选择 MP3 / M4A 歌曲加入歌单">
+        <input type="file" id="musicFileInput" accept="audio/*" multiple hidden />
+        <span>＋ 导入本地 MP3</span>
+      </label>
+    </div>
 
-      <ul class="music-playlist" id="musicPlaylist" role="listbox" aria-label="原声曲目列表"></ul>
-    </aside>
+    <ul class="music-playlist" id="musicPlaylist" role="listbox" aria-label="原声曲目列表"></ul>
+  </aside>
 
   <main>
     <!-- =========================================================
@@ -155,7 +176,7 @@
         <div class="hero-copy reveal">
           <div class="hero-badge">
             <span class="badge-dot"></span>
-            <span>致刚考完法硕二战的你 · 辛苦啦，今天只管开心</span>
+            <span>致刚考完法硕的宝宝，辛苦啦，以后只管开心</span>
           </div>
 
           <h1 class="hero-title">
@@ -234,10 +255,10 @@
             </svg>
 
             <!-- Polaroid Back Left: Lake Twilight -->
-            <figure class="polaroid hero-card hero-card--left" data-lightbox-id="lake-twilight" tabindex="0" role="button" aria-label="查看大图：湖畔晚风与温柔的你">
+            <figure class="polaroid hero-card hero-card--left" data-lightbox-id="lake-twilight" tabindex="0" role="button" aria-label="查看大图：湖畔晚风与温柔的宝宝">
               <span class="washi-tape washi-tape--blue"></span>
               <div class="polaroid-img-wrap">
-                <img src="images/lake-twilight.jpg" alt="湖畔暮色里微笑的你" loading="eager" style="object-position: center 22%;" />
+                <img src="images/lake-twilight.jpg" alt="湖畔暮色里微笑的小可爱" loading="eager" style="object-position: center 22%;" />
               </div>
               <figcaption class="polaroid-caption">暮色湖畔 🌙</figcaption>
             </figure>
@@ -257,7 +278,7 @@
               <div class="polaroid-img-wrap">
                 <img src="images/harbin-couple.jpg" alt="我们在哈尔滨中央大街欧式建筑前的甜蜜合照" loading="eager" style="object-position: center 35%;" />
               </div>
-              <figcaption class="polaroid-caption">哈尔滨中央大街 · 和你贴贴 ♡</figcaption>
+              <figcaption class="polaroid-caption">哈尔滨中央大街 · 和宝宝贴贴 ♡</figcaption>
             </figure>
           </div>
         </div>
@@ -285,21 +306,21 @@
         <div class="story-split">
           <div class="story-media reveal">
             <div class="story-photo-stack">
-              <figure class="polaroid story-photo-main" data-lightbox-id="library-nap" tabindex="0" role="button" aria-label="查看大图：图书馆里伏案小憩的你">
+              <figure class="polaroid story-photo-main" data-lightbox-id="library-nap" tabindex="0" role="button" aria-label="查看大图：图书馆里伏案小憩的宝宝">
                 <span class="washi-tape washi-tape--kraft"></span>
                 <div class="polaroid-img-wrap">
-                  <img src="images/library-nap.jpg" alt="图书馆自习区趴在桌上小憩的你" loading="lazy" style="object-position: center 45%;" />
+                  <img src="images/library-nap.jpg" alt="图书馆自习区趴在桌上小憩的宝宝" loading="lazy" style="object-position: center 45%;" />
                 </div>
                 <figcaption class="polaroid-caption">
-                  <span>熟悉的图书馆自习位 · 累了就趴一会儿 zZz</span>
+                  <span>熟悉的图书馆自习位 · 宝宝累了就趴一会儿 zZz</span>
                 </figcaption>
               </figure>
 
-              <figure class="polaroid story-photo-inset" data-lightbox-id="sweet-glance" tabindex="0" role="button" aria-label="查看大图：偷偷看你时的心动">
+              <figure class="polaroid story-photo-inset" data-lightbox-id="sweet-glance" tabindex="0" role="button" aria-label="查看大图：在一起后给宝宝拍的超好看特写">
                 <div class="polaroid-img-wrap">
-                  <img src="images/sweet-glance.jpg" alt="单手托腮俏皮侧目微笑的你" loading="lazy" style="object-position: center 28%;" />
+                  <img src="images/sweet-glance.jpg" alt="在一起后给宝宝拍的单手托腮俏皮照片" loading="lazy" style="object-position: center 28%;" />
                 </div>
-                <figcaption class="polaroid-caption">悄悄注意到的那一刻 ♡</figcaption>
+                <figcaption class="polaroid-caption">在一起后给宝宝拍的绝美瞬间 ♡</figcaption>
               </figure>
             </div>
           </div>
@@ -315,7 +336,7 @@
               <div class="diary-body">
                 <span class="diary-step">01 · 同频的日常</span>
                 <h3>不知不觉，坐成了一整个学期</h3>
-                <p>图书馆的座位那么多，偏偏我们每天都会不约而同地来到同一片区域。一开始只是余光里的彼此留意，时间久了，没看到你坐在老地方，反而会觉得今天少了点什么。</p>
+                <p>图书馆的座位那么多，偏偏我们每天都会不约而同地来到同一片区域。一开始只是余光里的彼此留意，时间久了，没看到宝宝坐在老地方，反而会觉得今天少了点什么。</p>
               </div>
             </article>
 
@@ -329,7 +350,7 @@
               <div class="diary-body">
                 <span class="diary-step">02 · 藏在心底的克制</span>
                 <h3>看到考研资料的那天，我悄悄收起了念头</h3>
-                <p>其实我早就想找机会去了解你、向你要联系方式。直到有一天趁你去吃饭，我悄悄瞥见了你桌上的考研复习资料。那一刻我想：你正在全力备考，我绝对不能打扰你；而且考完研你很快就要毕业了，或许这段心动，只能悄悄留在图书馆里了。</p>
+                <p>其实我早就想找机会去了解小可爱、想要宝宝的联系方式。直到有一天趁宝宝去吃饭，我悄悄瞥见了桌上的考研复习资料。那一刻我想：小可爱正在全力备考，我绝对不能打扰到宝宝；而且考完研宝宝很快就要毕业了，或许这段心动，只能悄悄留在图书馆里了。</p>
               </div>
             </article>
 
@@ -341,8 +362,8 @@
               </div>
               <div class="diary-body">
                 <span class="diary-step">03 · 意想不到的双向奔赴</span>
-                <h3>原来，你也在等考完的那一天</h3>
-                <p>我以为故事还没开始就要散场，却完全没想到——考完研后的那个下午，你竟然特意在图书馆里等了我整整一下午，只为亲手递出那张改变我们这一年的小纸条。</p>
+                <h3>原来，宝宝也在等考完的那一天</h3>
+                <p>我以为故事还没开始就要散场，却完全没想到——考完研后的那个下午，宝宝竟然特意在图书馆里等了我整整一下午，只为亲手递出那张改变我们往后余生的小纸条。</p>
               </div>
             </article>
           </div>
@@ -361,9 +382,9 @@
             <span class="note-date-pill">2025 · 12 · 23 · 图书馆饮水处</span>
           </div>
 
-          <h2 class="note-heading">我去接水的时候，你从身后递来了一张纸条</h2>
+          <h2 class="note-heading">我去接水的时候，宝宝从身后递来了一张纸条</h2>
           <p class="note-desc">
-            考完研之后，你在图书馆等了我整整一下午。在我转身去接水的那一刻，这张小小的纸条突然出现在眼前，让我又惊又喜，心里瞬间开满了花。
+            考完研之后，小可爱在图书馆等了我整整一下午。在我转身去接水的那一刻，这张小小的纸条突然出现在眼前，让我又惊又喜，心里瞬间开满了花。
           </p>
 
           <!-- Interactive 3D Foldable Note -->
@@ -392,11 +413,12 @@
                   <blockquote class="note-handwriting" id="noteHandwriting">
                     “同学，能不能认识一下？”
                   </blockquote>
-                  <p class="note-subnote">—— 那天你等了一整个下午，换来了我们一整年的欢喜</p>
+                  <p class="note-wechat">vx：dduang1214</p>
+                  <p class="note-subnote">—— 那天宝宝等了一整个下午，换来了我们余生的欢喜</p>
 
                   <div class="note-reply-area">
                     <button type="button" class="btn-stamp" id="stampReplyBtn">
-                      <span>回复：当然可以，想认识你一辈子 ♡</span>
+                      <span>回复：当然可以，想陪宝宝走完一辈子 ♡</span>
                     </button>
                     <div class="love-stamp" id="loveStamp" aria-hidden="true">
                       <span>已盖章</span>
@@ -424,16 +446,16 @@
         <div class="grad-grid">
           <div class="grad-copy reveal">
             <span class="chapter-tag">CHAPTER 03 · 毕业季</span>
-            <h2>我曾怕毕业是告别，却没想到你是留在我身边的光</h2>
+            <h2>我曾怕毕业是告别，却没想到宝宝是留在我身边的光</h2>
             <p class="grad-lead">
               曾经在图书馆里偷偷担心过：“人家马上要毕业了，这段关系大概没什么戏了吧。”
             </p>
             <p class="grad-text">
-              可当盛夏真的来临时，我正站在你对面，看着穿着素雅旗袍、戴着亲手点缀鲜花的学士帽的你，站在画满小星星和兔耳朵的黑板前笑得那么灿烂。那一刻我无比庆幸：毕业没有把我们带往不同的方向，而是让我们拥有了更多并肩看世界的日子。
+              可当盛夏真的来临时，我正站在宝宝对面，看着穿着素雅旗袍、戴着亲手点缀鲜花的学士帽的小可爱，站在画满小星星和兔耳朵的黑板前笑得那么灿烂。那一刻我无比庆幸：毕业没有把我们带往不同的方向，而是让我们拥有了更多并肩看世界的日子。这天给宝宝拍照还被宝宝教育了哈哈哈😄
             </p>
             <div class="grad-quote-chip">
               <span class="quote-spark">✦</span>
-              <span>黑板上的兔耳朵和星星很可爱，但最闪耀的，一直都是镜头里的你。</span>
+              <span>黑板上的兔耳朵和星星很可爱，但最闪耀的，一直都是镜头里的宝宝。</span>
             </div>
           </div>
 
@@ -443,13 +465,13 @@
               <div class="polaroid-img-wrap polaroid-img-wrap--tall">
                 <img src="images/graduation-flower.jpg" alt="戴着鲜花学士帽站在画有星星和兔耳朵白板前的毕业照" loading="lazy" style="object-position: center 12%;" />
               </div>
-              <figcaption class="polaroid-caption">盛夏毕业礼 · 闪闪发光的小兔同学 🎓✨</figcaption>
+              <figcaption class="polaroid-caption">盛夏毕业礼 · 闪闪发光的小兔宝宝 🎓✨</figcaption>
             </figure>
 
             <figure class="polaroid grad-side-card" data-lightbox-id="campus-steps" tabindex="0" role="button" aria-label="查看大图：校园绿荫台阶">
               <span class="washi-tape washi-tape--sage"></span>
               <div class="polaroid-img-wrap">
-                <img src="images/campus-steps.jpg" alt="在绿树成荫的校园湖边石阶上坐着的你" loading="lazy" style="object-position: center 22%;" />
+                <img src="images/campus-steps.jpg" alt="在绿树成荫的校园湖边石阶上坐着的小可爱" loading="lazy" style="object-position: center 22%;" />
               </div>
               <figcaption class="polaroid-caption">绿荫石阶与微风 🍃</figcaption>
             </figure>
@@ -466,7 +488,7 @@
         <div class="section-heading reveal">
           <span class="chapter-tag">CHAPTER 04 · 奔赴山海</span>
           <h2>这一年，我们把脚步印在了这些城市</h2>
-          <p>只要身边是你，坐大巴、赶高铁、穿梭在陌生街头吃热乎乎的小吃，每一公里都是浪漫的纪念。</p>
+          <p>只要身边是宝宝，坐大巴、赶高铁、穿梭在陌生街头吃热乎乎的小吃，每一公里都是浪漫的纪念。</p>
         </div>
 
         <!-- Cute City Route Tracker -->
@@ -474,13 +496,13 @@
           <a href="#trip-xian" class="route-stop is-active" data-stop="xian">
             <span class="stop-emoji">🏮</span>
             <span class="stop-name">西安</span>
-            <span class="stop-sub">长安烟火</span>
+            <span class="stop-sub">兵马俑</span>
           </a>
           <span class="route-dash" aria-hidden="true"></span>
           <a href="#trip-leshan" class="route-stop" data-stop="leshan">
-            <span class="stop-emoji">🌊</span>
+            <span class="stop-emoji">🍵</span>
             <span class="stop-name">乐山</span>
-            <span class="stop-sub">晚风寻味</span>
+            <span class="stop-sub">摘山治茶</span>
           </a>
           <span class="route-dash" aria-hidden="true"></span>
           <a href="#trip-harbin" class="route-stop" data-stop="harbin">
@@ -502,13 +524,13 @@
             <div class="postcard-stripe" aria-hidden="true"></div>
             <div class="postcard-body">
               <div class="postcard-photos postcard-photos--landscape">
-                <figure class="postcard-frame postcard-frame--primary" data-lightbox-id="xian-bus" tabindex="0" role="button" aria-label="查看大图：西安公交窗边的睡颜">
-                  <img src="images/xian-bus.jpg" alt="在西安公交车窗边安心睡着的你，窗外是西安特色面食菠菜面招牌" loading="lazy" />
-                  <span class="photo-corner-tag">西安街头 · 窗外是菠菜面</span>
+                <figure class="postcard-frame postcard-frame--primary" data-lightbox-id="xian-bus" tabindex="0" role="button" aria-label="查看大图：西安旅途大巴窗边的宝宝">
+                  <img src="images/xian-bus.jpg" alt="在西安大巴车窗边安静休息的宝宝" loading="lazy" />
+                  <span class="photo-corner-tag">西安街头 · 晃悠的大巴车</span>
                 </figure>
-                <figure class="postcard-frame postcard-frame--secondary" data-lightbox-id="train-shoulder" tabindex="0" role="button" aria-label="查看大图：旅途中靠在肩膀上小憩的合照">
-                  <img src="images/train-shoulder.jpg" alt="旅途车厢里你靠在我肩膀上安心熟睡的合照" loading="lazy" />
-                  <span class="photo-corner-tag">旅途专属枕头 ♡</span>
+                <figure class="postcard-frame postcard-frame--secondary" data-lightbox-id="train-shoulder" tabindex="0" role="button" aria-label="查看大图：旅途中宝宝靠在肩膀上小憩的合照">
+                  <img src="images/train-shoulder.jpg" alt="旅途车厢里宝宝靠在我肩膀上安心熟睡的合照" loading="lazy" />
+                  <span class="photo-corner-tag">宝宝的旅途专属枕头 ♡</span>
                 </figure>
               </div>
 
@@ -527,10 +549,10 @@
 
                 <h3>西安 · 窗外是长安烟火，肩头是安心睡颜</h3>
                 <p>
-                  晃晃悠悠的大巴穿过西安老街，窗外闪过“西安特色面食·菠菜面”的招牌，而你靠在窗边、又在车厢里歪在我肩上睡得香甜。走过那么多热闹的景点，最让我心动舍不得删的，反而是你一路上毫无防备依赖我的样子。
+                  晃晃悠悠的大巴穿过西安老街，窗外闪过西安特色美食，而宝宝靠在窗边、又在车厢里歪在我肩上睡得香甜。走过那么多热闹的景点，最让我心动舍不得删的，反而是宝宝一路上毫无防备依赖我的样子。虽然当时坐这个车宝宝晕得想吐，这个司机真坏！！！
                 </p>
                 <div class="postcard-tags">
-                  <span># 菠菜面街景</span>
+                  <span># 兵马俑</span>
                   <span># 专属移动靠枕</span>
                   <span># 一起看古城</span>
                 </div>
@@ -542,14 +564,14 @@
           <article class="postcard postcard--reverse reveal" id="trip-leshan">
             <div class="postcard-stripe postcard-stripe--blue" aria-hidden="true"></div>
             <div class="postcard-body">
-              <div class="postcard-photos postcard-photos--portrait-pair">
-                <figure class="postcard-frame" data-lightbox-id="lake-twilight" tabindex="0" role="button" aria-label="查看大图：水畔蓝调时刻微笑的你">
-                  <img src="images/lake-twilight.jpg" alt="傍晚蓝调时刻在湖畔微笑的你" loading="lazy" style="object-position: center 22%;" />
-                  <span class="photo-corner-tag">江畔暮色微风</span>
+              <div class="postcard-photos postcard-photos--mixed">
+                <figure class="postcard-frame postcard-frame--wide" data-lightbox-id="leshan-tea" tabindex="0" role="button" aria-label="查看大图：乐山摘山治茶双人份">
+                  <img src="images/leshan-tea.jpg" alt="在乐山一起喝的两杯摘山治茶" loading="eager" style="object-position: center center;" />
+                  <span class="photo-corner-tag">摘山治茶 · 双人份 🍵</span>
                 </figure>
-                <figure class="postcard-frame" data-lightbox-id="foodie-wrap" tabindex="0" role="button" aria-label="查看大图：认真干饭的幸福侧脸">
-                  <img src="images/foodie-wrap.jpg" alt="大口吃着美味卷饼的开心侧脸" loading="lazy" style="object-position: center 35%;" />
-                  <span class="photo-corner-tag">快乐干饭瞬间 🥢</span>
+                <figure class="postcard-frame postcard-frame--tall" data-lightbox-id="morning-light" tabindex="0" role="button" aria-label="查看大图：乐山清晨暖阳里的宝宝">
+                  <img src="images/morning-light.jpg" alt="在乐山清晨温暖阳光照进被窝时刚睡醒的宝宝" loading="eager" style="object-position: center 22%;" />
+                  <span class="photo-corner-tag">乐山清晨 ☀️</span>
                 </figure>
               </div>
 
@@ -566,14 +588,14 @@
                   </div>
                 </div>
 
-                <h3>乐山 · 晚风温柔，烟火人间最好吃</h3>
+                <h3>乐山 · 摘山治茶的清甜，与落进窗棂的晨光</h3>
                 <p>
-                  去乐山当然要从街头吃到巷尾！看你认真卷起美食大口满足的模样，比任何攻略都治愈。傍晚微凉的水风轻轻吹过柳梢，暮色映在平静的湖面上，你穿着米白色卫衣回头对我微笑——那一刻，全世界的温柔都落在你眉眼之间。
+                  来乐山当然少不了打卡两杯冰冰爽爽的“摘山治茶”，牵着宝宝的手从街头逛到巷尾。清晨温暖的阳光穿过窗帘洒在亲爱的脸上，穿着白雪公主睡衣刚睡醒迷迷糊糊的模样，比任何风景都要治愈人心。
                 </p>
                 <div class="postcard-tags">
-                  <span># 快乐干饭搭子</span>
-                  <span># 蓝调晚风</span>
-                  <span># 吃不完的美味</span>
+                  <span># 摘山治茶</span>
+                  <span># 乐山暖阳清晨</span>
+                  <span># 牵手逛嘉州</span>
                 </div>
               </div>
             </div>
@@ -588,9 +610,9 @@
                   <img src="images/harbin-couple.jpg" alt="在哈尔滨中央大街俄罗斯风情建筑前的甜蜜合影" loading="lazy" style="object-position: center 32%;" />
                   <span class="photo-corner-tag">中央大街 · Алёнка</span>
                 </figure>
-                <figure class="postcard-frame" data-lightbox-id="plaid-smile" tabindex="0" role="button" aria-label="查看大图：晴朗蓝格子的甜美微笑">
-                  <img src="images/plaid-smile.jpg" alt="穿着蓝白格子上衣清澈微笑的近照" loading="lazy" style="object-position: center 22%;" />
-                  <span class="photo-corner-tag">闪闪发光的你 ✨</span>
+                <figure class="postcard-frame" data-lightbox-id="foodie-wrap" tabindex="0" role="button" aria-label="查看大图：哈尔滨快乐干饭瞬间">
+                  <img src="images/foodie-wrap.jpg" alt="在哈尔滨大口吃着美味卷饼的开心侧脸" loading="lazy" style="object-position: center 35%;" />
+                  <span class="photo-corner-tag">快乐干饭瞬间 🥢</span>
                 </figure>
               </div>
 
@@ -609,11 +631,11 @@
 
                 <h3>哈尔滨 · 欧式老街与贴近镜头的浪漫</h3>
                 <p>
-                  一起奔赴远方的哈尔滨，站在中央大街金黄色的俄式建筑前，身后是暖暖的灯火和可爱的“Алёнка”招牌。你托着下巴靠在我身旁，镜头里装下的是半张偷笑的我、和一整张可爱到犯规的你。走过山南水北，最喜欢的目的地永远叫“和你一起”。
+                  一起奔赴远方的哈尔滨，站在中央大街金黄色的俄式建筑前，身后是暖暖的灯火和可爱的“Алёнка”招牌。亲爱的托着下巴靠在我身旁，转头又大口吃着热乎乎的美味卷饼，看小可爱干饭时满足的样子，走过山南水北，最喜欢的目的地永远叫“和宝宝一起”。
                 </p>
                 <div class="postcard-tags">
                   <span># 中央大街打卡</span>
-                  <span># 甜甜的蓝白格</span>
+                  <span># 快乐干饭瞬间</span>
                   <span># 最爱合照之一</span>
                 </div>
               </div>
@@ -634,8 +656,8 @@
           <p>每一张照片背后，都是我想永久珍藏的心跳。点击任意照片可以放大查看，也可以点亮小爱心 ♡</p>
         </div>
 
-        <div class="gallery-filters reveal" role="tablist" aria-label="按回忆分类筛选照片">
-          <button type="button" class="filter-pill is-active" data-filter="all" role="tab" aria-selected="true">全部回忆 (13)</button>
+        <div class="gallery-filters" role="tablist" aria-label="按回忆分类筛选照片">
+          <button type="button" class="filter-pill is-active" data-filter="all" role="tab" aria-selected="true">全部回忆 (14)</button>
           <button type="button" class="filter-pill" data-filter="couple" role="tab" aria-selected="false">甜蜜合照</button>
           <button type="button" class="filter-pill" data-filter="travel" role="tab" aria-selected="false">旅途足迹</button>
           <button type="button" class="filter-pill" data-filter="campus" role="tab" aria-selected="false">图书馆与毕业</button>
@@ -649,7 +671,7 @@
     </section>
 
     <!-- =========================================================
-         CHAPTER 6 · 致刚考完法硕二战的你 & 一周年信笺
+         CHAPTER 6 · 致刚考完法硕的宝宝 & 一周年信笺
     ========================================================== -->
     <section class="section finale-section" id="finale">
       <div class="container">
@@ -667,17 +689,17 @@
           </div>
 
           <span class="chapter-tag">SPECIAL TRIBUTE · 17:00 交卷快乐</span>
-          <h2>致刚刚考完法硕二战的你：辛苦啦，你真的超棒！</h2>
+          <h2>致刚刚考完法硕的宝宝：辛苦啦，小可爱真的超棒！</h2>
           <p class="exam-message">
-            五点多走出考场的那一刻，漫长又不易的法硕二战终于画上了圆满的句号。<br />
-            这一年里，我看过你为梦想埋头苦读的坚定，也心疼你趴在桌上补觉的疲惫。所有的坚持都值得被温柔以待——从今晚开始，把厚重的专业书和所有焦虑通通放一边，好好睡个懒觉、吃顿大餐，剩下的好运和上岸通知，我们一起满怀期待地等它到来！
+            五点多走出考场的那一刻，漫长又不易的法硕终于画上了圆满的句号。<br />
+            这一年里，我看过宝宝为梦想埋头苦读的坚定，也心疼小可爱趴在桌上补觉的疲惫。所有的坚持都值得被温柔以待——从今以后，把厚重的专业书和所有焦虑通通放一边，好好睡个懒觉、吃顿大餐，剩下的好运和上岸通知，我们一起满怀期待地等它到来！
           </p>
 
           <div class="wish-action-row">
             <button type="button" class="btn btn-celebrate" id="celebrateBtn">
               <span>✨ 放飞法硕上岸祈愿 · 点亮一周年烟花 ✨</span>
             </button>
-            <p class="wish-counter-text" id="wishCounterText">点一下按钮，为你的法硕二战和我们的一周年放飞满屏浪漫祈愿 ♡</p>
+            <p class="wish-counter-text" id="wishCounterText">点一下按钮，为宝宝的法硕上岸和我们的一周年放飞满屏浪漫祈愿 ♡</p>
           </div>
         </div>
 
@@ -685,8 +707,8 @@
         <div class="letter-stage reveal">
           <div class="letter-stage-header">
             <span class="chapter-tag">CHAPTER 06 · 纪念信笺</span>
-            <h2>写给你的一周年情书</h2>
-            <p>轻触火漆印章，拆开这封只在 12 月 23 日为你准备的信。</p>
+            <h2>写给宝宝的一周年情书</h2>
+            <p>轻触火漆印章，拆开这封只在 12 月 23 日为亲爱的准备的信。</p>
           </div>
 
           <div class="envelope-container" id="envelopeContainer">
@@ -703,26 +725,26 @@
             <article class="letter-sheet" id="letterSheet" aria-hidden="true">
               <div class="letter-paper">
                 <div class="letter-top-ornament" aria-hidden="true">✿ &nbsp; 2025.12.23 — 2026.12.23 &nbsp; ✿</div>
-                <h3 class="letter-salutation">亲爱的你：</h3>
-                <p>一周年快乐！还有，法硕二战考完快乐！</p>
+                <h3 class="letter-salutation">亲爱的宝宝：</h3>
+                <p>一周年快乐！还有，法硕考完快乐！</p>
                 <p>
-                  回头看看这一年，真的像一场很温柔、很幸运的电影。刚认识你之前，我们在图书馆里坐了一整个学期的老地方。那时候我偷偷留意着你，却在看到你桌上考研资料的那天，因为怕打扰你的未来而把喜欢藏进了心里。
+                  回头看看这一年，真的像一场很温柔、很幸运的电影。刚认识宝宝之前，我们在图书馆里坐了一整个学期的老地方。那时候我偷偷留意着小可爱，却在看到桌上考研资料的那天，因为怕打扰到亲爱的未来而把喜欢藏进了心里。
                 </p>
                 <p>
-                  我永远都忘不了去年 12 月 23 号的那个下午。你考完研后在图书馆等了我一下午，在我去接水的时候，从身后递给我那张写着“同学，能不能认识一下？”的小纸条。那一瞬间的惊讶和心动，足够我珍藏一辈子。
+                  我永远都忘不了去年 12 月 23 号的那个下午。宝宝考完研后在图书馆等了我一下午，在我去接水的时候，从身后递给我那张写着“同学，能不能认识一下？”和微信号的小纸条。那一瞬间的惊讶和心动，足够我珍藏一辈子。
                 </p>
                 <p>
-                  谢谢你勇敢地走向了我，才让我们有了后来那么多闪闪发光的日子：见证你戴着花环学士帽毕业的灿烂，一起坐车穿梭在西安街头看菠菜面招牌、靠在我肩膀上打盹，在乐山吹着晚风大口吃遍美食，又一起站在哈尔滨中央大街留下最爱的合影。
+                  谢谢小可爱勇敢地走向了我，才让我们有了后来那么多闪闪发光的日子：见证宝宝戴着花环学士帽毕业的灿烂（虽然拍照还被宝宝教育了一顿哈哈哈），一起去西安看兵马俑、在摇晃的大巴里靠在我肩膀上打盹，在乐山喝着摘山治茶迎接温暖的晨光，又一起站在哈尔滨中央大街留下最爱的合影、大口吃着美食。
                 </p>
                 <p>
-                  刚刚五点多你结束了法硕二战的最后一场考试。这一路走来你付出了多少汗水与坚持，我都看在眼里、疼在心里。不管未来走向哪里，我都会一直站在你身边——做你最安心的依靠、最合拍的旅伴，陪你去更多没去过的城市，吃更多好吃的，拍更多可爱的照片。
+                  刚刚五点多，亲爱的结束了漫长又不易的法硕考试。这一路走来宝宝付出了多少汗水与坚持，我都看在眼里、疼在心里。不管未来走向哪里，我都会一直站在宝宝身边——做小可爱最安心的依靠、最合拍的旅伴，陪亲爱的去更多没去过的城市，吃更多好吃的，拍更多好看的照片。
                 </p>
                 <p class="letter-closing-highlight">
                   第一年很甜，但我们的故事才刚刚写完序章。<br />
-                  以后的每一个 12 月 23 日，我都想继续牵着你的手一起过。
+                  以后的每一个 12 月 23 日，我都想继续牵着宝宝的手一起过。
                 </p>
                 <div class="letter-signature">
-                  <span class="sig-line">永远偏爱你的“图书馆同学”</span>
+                  <span class="sig-line">永远偏爱宝宝的“图书馆同学”</span>
                   <span class="sig-date">写于我们的一周年 · 2026.12.23 ♡</span>
                 </div>
                 <button type="button" class="letter-close-btn" id="closeLetterBtn">轻轻收起信笺</button>
@@ -745,7 +767,7 @@
         <span></span>
       </div>
       <p class="footer-main">2025.12.23 — Forever · 我们的第一年，未完待续</p>
-      <p class="footer-sub">愿你法硕顺遂上岸，愿我们岁岁年年，永远热恋如初 ✨</p>
+      <p class="footer-sub">愿宝宝法硕顺遂上岸，愿我们岁岁年年，永远热恋如初 ✨</p>
     </div>
   </footer>
 

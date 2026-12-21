@@ -205,6 +205,100 @@ body[data-theme-mood="starlight"] .ambient-glow--3 {
   overflow: hidden;
 }
 
+/* ==========================================================================
+   Romantic 1-Tap Welcome Gate (Unlocks Autoplay & Looping Music)
+   ========================================================================== */
+.welcome-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background: radial-gradient(circle at 50% 35%, rgba(255, 250, 248, 0.94), rgba(253, 236, 242, 0.96));
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition: opacity 0.65s var(--ease-silk), visibility 0.65s ease;
+}
+
+.welcome-overlay.is-dismissed {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.welcome-card {
+  width: min(100%, 440px);
+  padding: 2.8rem 2.2rem 2.3rem;
+  border-radius: 30px;
+  background: rgba(255, 254, 252, 0.94);
+  border: 1px solid rgba(242, 184, 198, 0.48);
+  box-shadow: 0 28px 65px rgba(173, 108, 125, 0.18), 0 4px 16px rgba(173, 108, 125, 0.08);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.welcome-seal {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f7a7bc, #de6d8a);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 12px 28px rgba(222, 109, 138, 0.36);
+  animation: heartbeat 2.4s ease-in-out infinite;
+  margin-bottom: 1.15rem;
+}
+
+.welcome-date {
+  display: inline-block;
+  padding: 0.26rem 0.9rem;
+  border-radius: var(--radius-pill);
+  background: var(--rose-soft);
+  color: var(--rose-deep);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.welcome-title {
+  margin-top: 0.9rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.45rem, 4vw, 1.85rem);
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.welcome-sub {
+  margin-top: 0.75rem;
+  font-size: 0.94rem;
+  color: var(--ink-secondary);
+  line-height: 1.75;
+}
+
+.welcome-enter-btn {
+  margin-top: 1.7rem;
+  width: 100%;
+  padding: 0.95rem 1.5rem;
+  font-size: 0.98rem;
+}
+
+.welcome-mute-btn {
+  margin-top: 0.95rem;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: color 0.2s ease;
+}
+
+.welcome-mute-btn:hover {
+  color: var(--rose-deep);
+}
+
 .wish-lantern {
   position: absolute;
   bottom: -90px;
@@ -491,8 +585,9 @@ main, header, footer {
    ========================================================================== */
 .music-drawer {
   position: fixed;
-  top: 66px;
-  right: max(1rem, calc((100vw - 1020px) / 2));
+  top: 76px;
+  left: -9999px;
+  right: auto;
   width: min(378px, calc(100vw - 2rem));
   padding: 1.15rem 1.2rem 1.1rem;
   border-radius: 24px;
@@ -501,11 +596,13 @@ main, header, footer {
   box-shadow: 0 22px 54px rgba(154, 100, 114, 0.18), 0 4px 14px rgba(154, 100, 114, 0.08);
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.25s ease, top 0.28s var(--ease-silk);
+  transition: opacity 0.25s ease;
   z-index: 38;
 }
 
 .music-drawer.is-open {
+  left: auto;
+  right: max(1rem, calc((100vw - 1020px) / 2));
   top: 76px;
   opacity: 1;
   pointer-events: auto;
@@ -1658,16 +1755,28 @@ main, header, footer {
 
 .note-handwriting {
   font-family: var(--font-hand);
-  font-size: clamp(2rem, 4.4vw, 2.85rem);
+  font-size: clamp(1.65rem, 3.2vw, 2.3rem);
   color: #462f35;
-  margin: 1.15rem 0 0.7rem;
+  margin: 1.05rem 0 0.35rem;
   line-height: 1.35;
   opacity: 0;
   transform: translateY(10px);
   transition: opacity 0.9s ease 0.25s, transform 0.9s var(--ease-silk) 0.25s;
 }
 
-.paper-note-wrapper.is-open .note-handwriting {
+.note-wechat {
+  font-family: var(--font-hand);
+  font-size: clamp(1.32rem, 2.8vw, 1.7rem);
+  color: var(--rose-deep);
+  letter-spacing: 0.06em;
+  margin-bottom: 0.65rem;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.9s ease 0.42s, transform 0.9s var(--ease-silk) 0.42s;
+}
+
+.paper-note-wrapper.is-open .note-handwriting,
+.paper-note-wrapper.is-open .note-wechat {
   opacity: 1;
   transform: translateY(0);
 }
@@ -1944,6 +2053,15 @@ main, header, footer {
 
 .postcard-photos--portrait-pair {
   grid-template-columns: 1fr 1fr;
+}
+
+.postcard-photos--mixed {
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: stretch;
+}
+
+.postcard-photos--mixed .postcard-frame {
+  height: 320px;
 }
 
 .postcard-frame {
@@ -2813,14 +2931,16 @@ main, header, footer {
   }
 
   .music-drawer {
-    left: 0;
-    right: 0;
-    margin-inline: auto;
+    left: -9999px;
+    right: auto;
     width: calc(100vw - 1.75rem);
     max-width: 378px;
   }
 
   .music-drawer.is-open {
+    left: 0;
+    right: 0;
+    margin-inline: auto;
     top: 74px;
   }
 
@@ -2850,8 +2970,21 @@ main, header, footer {
 
   .postcard-photos--landscape,
   .postcard-photos--portrait-pair,
+  .postcard-photos--mixed,
   .grad-visuals {
     grid-template-columns: 1fr;
+  }
+
+  .postcard-photos--mixed .postcard-frame {
+    height: auto;
+  }
+
+  .postcard-photos--mixed .postcard-frame--wide {
+    aspect-ratio: 4 / 3;
+  }
+
+  .postcard-photos--mixed .postcard-frame--tall {
+    aspect-ratio: 3 / 4;
   }
 
   .grad-side-card {

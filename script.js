@@ -6,16 +6,16 @@
   'use strict';
 
   /* ------------------------------------------------------------------------
-     1. Curated Memory Photos Dataset (All 13 Unique Moments)
+     1. Curated Memory Photos Dataset (All 14 Unique Moments)
   ------------------------------------------------------------------------ */
   const MEMORIES = [
     {
       id: 'harbin-couple',
       src: 'images/harbin-couple.jpg',
-      title: '哈尔滨中央大街 · 和你贴贴',
+      title: '哈尔滨中央大街 · 和宝宝贴贴',
       place: '哈尔滨 · 中央大街',
       tag: '甜蜜合照 · 哈尔滨',
-      desc: '站在金黄色的俄式老建筑和“Алёнка”招牌前，你托着下巴靠在我身旁，镜头里装下的是满满的安心与偏爱。',
+      desc: '站在金黄色的俄式老建筑和“Алёнка”招牌前，亲爱的托着下巴靠在我身旁，镜头里装下的是满满的安心与偏爱。',
       categories: ['couple', 'travel'],
       orientation: 'portrait',
       position: 'center 32%',
@@ -28,7 +28,7 @@
       title: '戴着花环学士帽的毕业小兔',
       place: '盛夏 · 毕业季',
       tag: '毕业纪念',
-      desc: '曾经在图书馆怕你毕业后就走散，结果盛夏毕业那天，我站在镜头前记录下了最明媚动人的你。',
+      desc: '曾经在图书馆怕宝宝毕业后就走散，结果盛夏毕业那天，我站在镜头前记录下了最明媚动人的小可爱——虽然这天给宝宝拍照还被宝宝教育了哈哈哈😄',
       categories: ['campus'],
       orientation: 'portrait',
       position: 'center 12%',
@@ -41,7 +41,7 @@
       title: '图书馆老地方 · 趴桌小憩 zZz',
       place: '起点 · 图书馆自习区',
       tag: '故事的起点',
-      desc: '一切心动的原点。坐了一整个学期的熟悉角落，粉色手机在桌边充电，认真备考累了就趴着充会儿电。',
+      desc: '一切心动的原点。坐了一整个学期的熟悉角落，粉色手机在桌边充电，宝宝认真备考累了就趴着充会儿电。',
       categories: ['campus'],
       orientation: 'portrait',
       position: 'center 45%',
@@ -51,10 +51,10 @@
     {
       id: 'xian-bus',
       src: 'images/xian-bus.jpg',
-      title: '西安大巴窗边 · 路过菠菜面招牌',
-      place: '西安 · 旅途车窗',
-      tag: '西安之旅',
-      desc: '大巴车窗外闪过“西安特色面食·菠菜面”的街景，你在摇晃的车厢里安安静静地睡着了。',
+      title: '西安大巴窗边 · 安心睡颜',
+      place: '西安 · 旅途大巴',
+      tag: '西安之旅 · 兵马俑',
+      desc: '大巴车窗外闪过西安特色美食，宝宝在摇晃的车厢里安安静静地靠窗休息——虽然当时坐这个车宝宝晕得想吐，这个司机真坏！！！',
       categories: ['travel'],
       orientation: 'landscape',
       position: 'center center',
@@ -67,7 +67,7 @@
       title: '旅途车厢里的专属移动靠枕',
       place: '出发 · 奔赴山海的路上',
       tag: '甜蜜合照 · 旅途',
-      desc: '去往下一个城市的车厢里，我的肩膀永远是你随时可以靠着睡一觉的专属位置。',
+      desc: '去往下一个城市的车厢里，我的肩膀永远是宝宝随时可以靠着睡一觉的专属位置。',
       categories: ['couple', 'travel'],
       orientation: 'landscape',
       position: 'center center',
@@ -75,38 +75,38 @@
       tilt: '-1.6deg'
     },
     {
-      id: 'lake-twilight',
-      src: 'images/lake-twilight.jpg',
-      title: '蓝调湖畔与晚风里的温柔一笑',
-      place: '水畔 · 傍晚时分',
-      tag: '旅途足迹 · 暮色',
-      desc: '天色刚刚染上柔和的蓝调，微风拂过湖面与柳梢，穿着米白卫衣的你回头一笑，温柔得不像话。',
-      categories: ['travel', 'daily'],
-      orientation: 'portrait',
-      position: 'center 22%',
-      tape: 'blue',
-      tilt: '1.2deg'
+      id: 'leshan-tea',
+      src: 'images/leshan-tea.jpg',
+      title: '摘山治茶 · 乐山人的情茶 🍵',
+      place: '乐山 · 摘山治茶',
+      tag: '乐山之旅',
+      desc: '来乐山必打卡的两杯“摘山治茶”！一人一杯清爽回甘，是和亲爱的牵手逛遍乐山街头巷尾的幸福味道。',
+      categories: ['travel'],
+      orientation: 'landscape',
+      position: 'center center',
+      tape: 'sage',
+      tilt: '1.3deg'
     },
     {
-      id: 'plaid-smile',
-      src: 'images/plaid-smile.jpg',
-      title: '蓝白格子与闪闪发光的眼神',
-      place: '晴日 · 哈尔滨同行',
-      tag: '心动瞬间',
-      desc: '阳光透过阳台洒在肩头，蓝白格子衬得你清澈又灵动，每一次对视都会重新心动一遍。',
+      id: 'morning-light',
+      src: 'images/morning-light.jpg',
+      title: '乐山清晨 · 暖阳落进被窝',
+      place: '乐山 · 清晨暖阳',
+      tag: '乐山之旅 · 晨光',
+      desc: '在乐山的清晨，暖阳穿过窗棂照在白雪公主睡衣上，宝宝刚睡醒迷迷糊糊的样子像一帧温柔的电影画面。',
       categories: ['travel', 'daily'],
       orientation: 'portrait',
       position: 'center 22%',
-      tape: 'pink',
-      tilt: '-1.3deg'
+      tape: 'gold',
+      tilt: '-1.2deg'
     },
     {
       id: 'foodie-wrap',
       src: 'images/foodie-wrap.jpg',
-      title: '大口干饭的最幸福侧脸',
-      place: '寻味 · 街头巷尾',
-      tag: '美食搭子',
-      desc: '没有什么烦恼是一顿热乎乎的美食解决不了的！看你大口吃卷饼的样子，比饭菜本身还下饭。',
+      title: '哈尔滨 · 快乐干饭瞬间 🥢',
+      place: '哈尔滨 · 寻味美食',
+      tag: '哈尔滨之旅 · 美食',
+      desc: '在哈尔滨大口吃美味卷饼的最幸福侧脸！看小可爱干饭时满足的样子，比饭菜本身还要治愈。',
       categories: ['travel', 'daily'],
       orientation: 'portrait',
       position: 'center 35%',
@@ -116,10 +116,10 @@
     {
       id: 'sweet-glance',
       src: 'images/sweet-glance.jpg',
-      title: '单手托腮的俏皮侧目 ♡',
-      place: '日常 · 心动特写',
-      tag: '可爱日常',
-      desc: '歪着头偷偷往旁边瞥一眼的小表情，藏着一点点古灵精怪，是我相册里百看不厌的宝藏。',
+      title: '在一起后给宝宝拍的超好看特写 ♡',
+      place: '恋爱日常 · 绝美瞬间',
+      tag: '甜蜜日常',
+      desc: '已经在一起之后给小可爱拍的一张超好看的照片！单手托腮俏皮往旁边瞥一眼，是我相册里百看不厌的宝藏。',
       categories: ['daily'],
       orientation: 'portrait',
       position: 'center 28%',
@@ -127,17 +127,30 @@
       tilt: '-1.5deg'
     },
     {
-      id: 'morning-light',
-      src: 'images/morning-light.jpg',
-      title: '金色晨光落进被窝的早晨',
-      place: '清晨 · 暖阳时刻',
+      id: 'lake-twilight',
+      src: 'images/lake-twilight.jpg',
+      title: '蓝调湖畔与晚风里的温柔一笑',
+      place: '湖畔 · 傍晚晚风',
       tag: '温柔日常',
-      desc: '清晨的暖阳穿过窗棂照在白雪公主睡衣上，刚睡醒迷迷糊糊的样子像一帧温柔的电影画面。',
+      desc: '天色刚刚染上柔和的蓝调，微风拂过湖面与柳梢，穿着米白卫衣的亲爱的回头一笑，温柔得不像话。',
       categories: ['daily'],
       orientation: 'portrait',
       position: 'center 22%',
-      tape: 'gold',
-      tilt: '1.1deg'
+      tape: 'blue',
+      tilt: '1.2deg'
+    },
+    {
+      id: 'plaid-smile',
+      src: 'images/plaid-smile.jpg',
+      title: '蓝白格子与闪闪发光的眼神',
+      place: '晴日 · 甜美特写',
+      tag: '心动瞬间',
+      desc: '阳光洒在肩头，蓝白格子衬得宝宝清澈又灵动，每一次对视都会重新心动一遍。',
+      categories: ['daily'],
+      orientation: 'portrait',
+      position: 'center 22%',
+      tape: 'pink',
+      tilt: '-1.3deg'
     },
     {
       id: 'cozy-blanket',
@@ -145,7 +158,7 @@
       title: '裹紧小熊被子刷手机的赖床时光',
       place: '周末 · 被窝小世界',
       tag: '可爱日常',
-      desc: '考完法硕二战之后，一定要像这样舒舒服服钻进小熊被窝里，理直气壮地赖一整天床！',
+      desc: '考完法硕之后，宝宝一定要像这样舒舒服服钻进小熊被窝里，理直气壮地赖一整天床！',
       categories: ['daily'],
       orientation: 'portrait',
       position: 'center 25%',
@@ -158,7 +171,7 @@
       title: '绿树成荫的石阶与校园微风',
       place: '校园 · 林荫小道',
       tag: '校园记忆',
-      desc: '郁郁葱葱的大树下，石阶延伸到湖边，和你一起在校园里慢慢晃悠的下午总是过得特别快。',
+      desc: '郁郁葱葱的大树下，石阶延伸到湖边，和宝宝一起在校园里慢慢晃悠的下午总是过得特别快。',
       categories: ['campus', 'daily'],
       orientation: 'portrait',
       position: 'center 22%',
@@ -171,7 +184,7 @@
       title: '捧在掌心戳脸蛋的小可爱',
       place: '彩蛋 · 专属小恶魔',
       tag: '掌心小可爱',
-      desc: '小小一只捧在手心里，鼓着脸蛋被轻轻戳一下——不管走多远，你永远是我捧在掌心疼的小可爱。',
+      desc: '小小一只捧在手心里，鼓着脸蛋被轻轻戳一下——不管走多远，宝宝永远是我捧在掌心疼的小可爱。',
       categories: ['daily'],
       orientation: 'portrait',
       position: '50% 62%',
@@ -185,38 +198,41 @@
 
   /* ------------------------------------------------------------------------
      2. Real Original-Song Music Player (Official Bilibili Embeds + Audio)
-        Zero synthesized sound — 100% real original recordings.
+        Zero synthesized sound — Autoplay on entrance + Seamless Loop.
   ------------------------------------------------------------------------ */
   const OFFICIAL_EMBED_TRACKS = [
     {
       id: 'blue-bird-vocal',
       type: 'bilibili',
       bvid: 'BV1sf4y1D7Qs',
+      durationSec: 213,
       title: 'Blue Bird（原唱完整版）',
       artist: '丁当 (Della) · 《半是蜜糖半是伤》插曲',
-      badge: '原唱完整版',
+      badge: '原唱循环',
       pill: '原唱 03:32',
-      quote: '✦ “Blue bird singing in the tree · 倒数三二一，向你奔赴”'
+      quote: '✦ “Blue bird singing in the tree · 倒数三二一，向宝宝奔赴”'
     },
     {
       id: 'blue-bird-piano',
       type: 'bilibili',
       bvid: 'BV1A54y1C7XH',
+      durationSec: 220,
       title: 'Blue Bird（纯钢琴演奏版）',
       artist: '真实钢琴轻音乐 · 《半是蜜糖半是伤》',
-      badge: '纯钢琴版',
+      badge: '钢琴循环',
       pill: '钢琴 03:39',
-      quote: '✦ “Blue bird dancing in my dream · 温柔钢琴伴你翻看回忆”'
+      quote: '✦ “Blue bird dancing in my dream · 温柔钢琴伴宝宝翻看回忆”'
     },
     {
       id: 'love-is-sweet-ost',
       type: 'bilibili',
       bvid: 'BV1RWyJYPEon',
+      durationSec: 2042,
       title: '《半是蜜糖半是伤》OST 全辑',
       artist: '剧集原声带合集 · 34 分钟甜蜜连播',
-      badge: 'OST 全辑',
+      badge: 'OST 循环',
       pill: '合集 34:01',
-      quote: '✦ “跨越山海与人潮，像一座灯塔永远照耀在你身旁”'
+      quote: '✦ “跨越山海与人潮，像一座灯塔永远照耀在亲爱的身旁”'
     }
   ];
 
@@ -225,11 +241,13 @@
       this.tracks = [...OFFICIAL_EMBED_TRACKS];
       this.currentIndex = 0;
       this.isPlaying = false;
-      this.embedLoadedBvid = null;
+      this.embedLoadedKey = null;
+      this.loopTimer = null;
       this.volume = 0.8;
 
       this.audio = new Audio();
       this.audio.preload = 'metadata';
+      this.audio.loop = true; // Native single-track seamless loop
       this.audio.volume = this.volume;
 
       this.listeners = new Set();
@@ -251,7 +269,6 @@
     bindAudioEvents() {
       this.audio.addEventListener('timeupdate', () => this.emit());
       this.audio.addEventListener('loadedmetadata', () => this.emit());
-      this.audio.addEventListener('ended', () => this.next(true));
       this.audio.addEventListener('error', () => {
         if (this.currentTrack && this.currentTrack.type === 'audio') {
           this.isPlaying = false;
@@ -263,8 +280,16 @@
     // No-op kept for interactive hook compatibility (zero synthetic beeps)
     playChime() {}
 
-    getBilibiliUrl(bvid, autoPlay = false) {
-      return `https://player.bilibili.com/player.html?bvid=${encodeURIComponent(bvid)}&page=1&danmaku=0&high_quality=1&autoplay=${autoPlay ? 1 : 0}`;
+    clearLoopTimer() {
+      if (this.loopTimer) {
+        clearTimeout(this.loopTimer);
+        this.loopTimer = null;
+      }
+    }
+
+    getBilibiliUrl(bvid, autoPlay = true) {
+      const cacheBust = autoPlay ? `&t=${Date.now() % 100000}` : '';
+      return `https://player.bilibili.com/player.html?bvid=${encodeURIComponent(bvid)}&page=1&danmaku=0&high_quality=1&autoplay=${autoPlay ? 1 : 0}${cacheBust}`;
     }
 
     stopNativeAudio() {
@@ -276,9 +301,11 @@
     playNative() {
       const track = this.currentTrack;
       if (!track || track.type !== 'audio') return;
+      this.clearLoopTimer();
       if (this.audio.src !== new URL(track.src, window.location.href).href) {
         this.audio.src = track.src;
       }
+      this.audio.loop = true;
       this.audio.volume = this.volume;
       this.isPlaying = true;
       const p = this.audio.play();
@@ -308,9 +335,22 @@
       return this.isPlaying;
     }
 
+    startAutoplayLoop() {
+      const track = this.currentTrack;
+      if (!track) return;
+      if (track.type === 'audio') {
+        this.playNative();
+      } else {
+        this.isPlaying = true;
+        this.embedLoadedKey = null; // Force load with autoplay=1
+        this.emit();
+      }
+    }
+
     selectTrack(index, userInitiated = true) {
       if (index < 0 || index >= this.tracks.length) return;
       this.stopNativeAudio();
+      this.clearLoopTimer();
       this.currentIndex = index;
       const track = this.currentTrack;
 
@@ -323,9 +363,8 @@
         }
         this.isPlaying = false;
       } else {
-        // Bilibili embed playback is controlled inside the official iframe
         this.isPlaying = Boolean(userInitiated);
-        this.embedLoadedBvid = null; // Force iframe reload to new track
+        this.embedLoadedKey = null; // Force iframe reload to new track
       }
       this.emit();
     }
@@ -374,9 +413,9 @@
               type: 'audio',
               title: t.title || '浪漫原曲',
               artist: t.artist || '专属歌单',
-              badge: t.badge || '原唱歌曲',
+              badge: t.badge || '原唱循环',
               pill: '原唱 MP3',
-              quote: t.quote || '✦ “与你一起听过的旋律，都是最甜的纪念”',
+              quote: t.quote || '✦ “与宝宝一起听过的旋律，都是最甜的纪念”',
               src: t.src
             }));
           if (remoteTracks.length > 0) {
@@ -742,7 +781,7 @@
 
   // Gentle click petal/heart bloom on non-button backgrounds
   document.addEventListener('click', (e) => {
-    if (e.target.closest('button, a, label, input, .lightbox, .paper-note-wrapper, .envelope, .music-drawer')) return;
+    if (e.target.closest('button, a, label, input, .lightbox, .paper-note-wrapper, .envelope, .music-drawer, .welcome-overlay')) return;
     spawnClickBurst(e.clientX, e.clientY, 8);
   });
 
@@ -788,7 +827,22 @@
   const musicPlaylist = document.getElementById('musicPlaylist');
   const musicFileInput = document.getElementById('musicFileInput');
 
-  let drawerOpenedOnce = false;
+  const welcomeOverlay = document.getElementById('welcomeOverlay');
+  const welcomeEnterMusicBtn = document.getElementById('welcomeEnterMusicBtn');
+  const welcomeEnterQuietBtn = document.getElementById('welcomeEnterQuietBtn');
+
+  let musicActivated = false;
+
+  function scheduleBilibiliLoop(track) {
+    musicBox.clearLoopTimer();
+    if (!track || track.type !== 'bilibili' || !musicBox.isPlaying || !track.durationSec) return;
+    musicBox.loopTimer = setTimeout(() => {
+      if (musicBox.currentTrack === track && musicBox.isPlaying && musicEmbedFrame) {
+        musicEmbedFrame.src = musicBox.getBilibiliUrl(track.bvid, true);
+        scheduleBilibiliLoop(track);
+      }
+    }, (track.durationSec + 2) * 1000);
+  }
 
   function formatAudioTime(sec) {
     if (!Number.isFinite(sec) || sec < 0) return '0:00';
@@ -810,9 +864,9 @@
       musicDrawer.classList.toggle('is-playing', musicBox.isPlaying);
     }
     if (musicLabel) {
-      musicLabel.textContent = musicBox.isPlaying ? '播放中' : 'Blue Bird';
+      musicLabel.textContent = musicBox.isPlaying ? '循环中' : 'Blue Bird';
     }
-    if (musicModeBadge) musicModeBadge.textContent = track.badge || '原声歌单';
+    if (musicModeBadge) musicModeBadge.textContent = track.badge || '原声循环';
     if (musicTrackTitle) musicTrackTitle.textContent = track.title;
     if (musicTrackArtist) musicTrackArtist.textContent = track.artist;
     if (musicLyricQuote) musicLyricQuote.textContent = track.quote || '';
@@ -821,21 +875,22 @@
     if (musicNativeStage) musicNativeStage.hidden = isBili;
     if (musicBgHint) {
       musicBgHint.textContent = isBili
-        ? '✨ 点画面中央 ▶ 播放原曲，点右上角 × 收起后音乐会继续在后台伴随浏览 ♡'
-        : '✨ 正在播放本地原声曲目，收起面板后音乐会继续播放 ♡';
+        ? '🔁 已开启自动循环；如手机浏览器未自动出声，点一下画面中央 ▶ 即可，收起面板后音乐会继续循环伴随 ♡'
+        : '🔁 正在循环播放本地原声曲目，收起面板后音乐会继续播放 ♡';
     }
 
     if (isBili) {
-      // Load the official Bilibili embed once drawer has been opened (or when switching tracks)
-      if (drawerOpenedOnce && musicEmbedFrame && musicBox.embedLoadedBvid !== track.bvid) {
-        musicEmbedFrame.src = musicBox.getBilibiliUrl(track.bvid, false);
-        musicBox.embedLoadedBvid = track.bvid;
+      const targetKey = `${track.bvid}:${musicBox.isPlaying ? 'play' : 'idle'}`;
+      if (musicActivated && musicEmbedFrame && musicBox.embedLoadedKey !== targetKey) {
+        musicEmbedFrame.src = musicBox.getBilibiliUrl(track.bvid, musicBox.isPlaying);
+        musicBox.embedLoadedKey = targetKey;
+        scheduleBilibiliLoop(track);
       }
     } else {
-      // Stop Bilibili iframe audio if switching to a local/manifest MP3 track
-      if (musicEmbedFrame && musicBox.embedLoadedBvid) {
+      musicBox.clearLoopTimer();
+      if (musicEmbedFrame && musicBox.embedLoadedKey) {
         musicEmbedFrame.src = '';
-        musicBox.embedLoadedBvid = null;
+        musicBox.embedLoadedKey = null;
       }
       const cur = musicBox.audio.currentTime || 0;
       const dur = musicBox.audio.duration || 0;
@@ -858,7 +913,7 @@
               <span class="playlist-item-title">${item.title}</span>
               <span class="playlist-item-sub">${item.artist}</span>
             </span>
-            <span class="playlist-item-pill">${active ? '当前选中' : (item.pill || '原曲')}</span>
+            <span class="playlist-item-pill">${active ? (musicBox.isPlaying ? '循环中' : '当前选中') : (item.pill || '原曲')}</span>
           </button>
         `;
         musicPlaylist.appendChild(li);
@@ -868,13 +923,33 @@
 
   function setDrawerOpen(open) {
     if (!musicDrawer || !musicToggle) return;
-    if (open && !drawerOpenedOnce) {
-      drawerOpenedOnce = true;
+    if (open && !musicActivated) {
+      musicActivated = true;
       renderMusicPlayerUI();
     }
     musicDrawer.classList.toggle('is-open', open);
     musicDrawer.setAttribute('aria-hidden', String(!open));
     musicToggle.setAttribute('aria-expanded', String(open));
+  }
+
+  function dismissWelcome(withMusic) {
+    if (welcomeOverlay) {
+      welcomeOverlay.classList.add('is-dismissed');
+      welcomeOverlay.setAttribute('aria-hidden', 'true');
+    }
+    if (withMusic) {
+      musicActivated = true;
+      musicBox.startAutoplayLoop();
+      spawnFireworkExplosion(width * 0.5, height * 0.32);
+    }
+  }
+
+  if (welcomeEnterMusicBtn) {
+    welcomeEnterMusicBtn.addEventListener('click', () => dismissWelcome(true));
+  }
+
+  if (welcomeEnterQuietBtn) {
+    welcomeEnterQuietBtn.addEventListener('click', () => dismissWelcome(false));
   }
 
   musicBox.onChange(renderMusicPlayerUI);
@@ -940,7 +1015,7 @@
       const btn = e.target.closest('[data-track-idx]');
       if (!btn) return;
       const idx = Number(btn.dataset.trackIdx);
-      drawerOpenedOnce = true;
+      musicActivated = true;
       musicBox.selectTrack(idx, true);
     });
   }
@@ -957,14 +1032,15 @@
           type: 'audio',
           title: isBlueBird ? 'Blue Bird' : cleanName,
           artist: isBlueBird ? '丁当 · 《半是蜜糖半是伤》OST（本地导入）' : '本地导入歌曲',
-          badge: '本地原曲',
+          badge: '本地循环',
           pill: '本地 MP3',
           quote: isBlueBird
-            ? '✦ “Blue bird singing in the tree · 倒数三二一，向你奔赴”'
+            ? '✦ “Blue bird singing in the tree · 倒数三二一，向宝宝奔赴”'
             : '✦ “这一刻的旋律，属于我们的一周年 ♡”',
           src: URL.createObjectURL(file)
         };
       });
+      musicActivated = true;
       musicBox.prependAudioTracks(uploadedTracks, true);
       musicFileInput.value = '';
     });
@@ -1070,7 +1146,7 @@
       e.stopPropagation();
       loveStamp.classList.add('is-stamped');
       loveStamp.setAttribute('aria-hidden', 'false');
-      stampReplyBtn.innerHTML = '<span>已盖章生效 · 想认识你一辈子 ♡</span>';
+      stampReplyBtn.innerHTML = '<span>已盖章生效 · 想陪宝宝走完一辈子 ♡</span>';
       musicBox.playChime();
       const rect = stampReplyBtn.getBoundingClientRect();
       spawnClickBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 18);
@@ -1261,20 +1337,20 @@
   if (lightboxNext) lightboxNext.addEventListener('click', () => showLightboxAt(currentLightboxIdx + 1));
 
   /* ------------------------------------------------------------------------
-     9. 法硕二战上岸祈愿 & 烟花庆祝 (Exam Celebration)
+     9. 法硕上岸祈愿 & 烟花庆祝 (Exam Celebration)
   ------------------------------------------------------------------------ */
   const celebrateBtn = document.getElementById('celebrateBtn');
   const wishCounterText = document.getElementById('wishCounterText');
   const wishLanternLayer = document.getElementById('wishLanternLayer');
 
   const WISH_MESSAGES = [
-    '法硕二战必上岸，一志愿稳稳拿捏 ✨',
-    '17:00 交卷快乐！今晚只管好好放松 🍰',
+    '祝宝宝法硕必上岸，一志愿稳稳拿捏 ✨',
+    '17:00 交卷快乐！小可爱以后只管开心 🍰',
     '2025.12.23 — 2026.12.23 一周年快乐 ♡',
-    '永远站在你身后的图书馆同学 💌',
+    '永远站在宝宝身后的图书馆同学 💌',
     '从西安、乐山到哈尔滨，下一站继续出发 ✈️',
-    '愿你平安喜乐，万事顺遂，好消息如约而至 🌸',
-    '谢谢你那天在图书馆等了我一下午 ♡'
+    '愿亲爱的平安喜乐，万事顺遂，好消息如约而至 🌸',
+    '谢谢宝宝那天在图书馆等了我一下午 ♡'
   ];
 
   let wishLaunchCount = 0;
@@ -1329,7 +1405,7 @@
       wishLaunchCount += 1;
       launchCelebrationFireworks();
       if (wishCounterText) {
-        wishCounterText.textContent = `已为你放飞第 ${wishLaunchCount} 轮法硕上岸祈愿与一周年烟花 ✨ 好运一定加倍奔向你！`;
+        wishCounterText.textContent = `已为宝宝放飞第 ${wishLaunchCount} 轮法硕上岸祈愿与一周年烟花 ✨ 好运一定加倍奔向小可爱！`;
       }
     });
   }
@@ -1383,12 +1459,12 @@
   const chibiBubbleText = document.getElementById('chibiBubbleText');
 
   const CHIBI_WHISPERS = [
-    '法硕二战辛苦啦！今天只管开开心心吃大餐 🍰',
-    '同学，能不能再认识你一辈子呀？♡',
+    '考完法硕辛苦啦！宝宝以后只管开开心心吃大餐 🍰',
+    '小可爱，能不能牵着我的手走一辈子呀？♡',
     '12 月 23 日去接水那一下，是我最幸运的瞬间！',
-    '戳戳脸蛋～不许再想考卷啦，你已经超棒了 ✨',
-    '西安、乐山、哈尔滨…下一站你想去哪儿玩？✈️',
-    '考完研一定要钻进小熊被窝睡个大懒觉 🐻',
+    '戳戳宝宝脸蛋～不许再想考卷啦，亲爱的已经超棒了 ✨',
+    '西安、乐山、哈尔滨…下一站小可爱想去哪儿玩？✈️',
+    '考完研宝宝一定要钻进小熊被窝睡个大懒觉 🐻',
     '图书馆老地方的缘分，要一直延续到白头哦 ♡',
     '一周年快乐！永远偏爱我的掌心小可爱 💕'
   ];
@@ -1417,8 +1493,8 @@
 
     // Gentle welcoming wave shortly after page loads
     setTimeout(() => {
-      showChibiWhisper('考完法硕辛苦啦！点点我收下悄悄话 ♡', 4800);
-    }, 2200);
+      showChibiWhisper('宝宝考完法硕辛苦啦！点点我收下悄悄话 ♡', 4800);
+    }, 3200);
   }
 
   /* ------------------------------------------------------------------------
@@ -1436,13 +1512,13 @@
     const revealObs = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
+          if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
             entry.target.classList.add('is-visible');
             revealObs.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+      { threshold: 0.02, rootMargin: '0px 0px 40px 0px' }
     );
     revealEls.forEach((el) => revealObs.observe(el));
   } else {
