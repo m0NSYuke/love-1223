@@ -184,28 +184,126 @@
   const MEMORY_MAP = new Map(MEMORIES.map((m) => [m.id, m]));
 
   /* ------------------------------------------------------------------------
-     2. Gentle Web Audio API Music Box (Zero External Dependencies)
+     2. Unified Multi-Song & Web Audio Music Box Engine
+        Supports real MP3/M4A playlists (audio/manifest.json + local picker)
+        and 3 built-in romantic Web Audio music-box arrangements.
   ------------------------------------------------------------------------ */
-  class RomanticMusicBox {
-    constructor() {
-      this.ctx = null;
-      this.isPlaying = false;
-      this.timer = null;
-      this.stepIndex = 0;
-
-      // Tender F-major / pentatonic lullaby sequence (frequencies in Hz, null = gentle breath)
-      this.melody = [
+  const BUILTIN_SYNTH_TRACKS = [
+    {
+      id: 'bluebird-musicbox',
+      type: 'synth',
+      title: 'Blue Bird · 青鸟八音盒',
+      artist: '致敬 丁当 · 《半是蜜糖半是伤》OST',
+      badge: '青鸟主题',
+      pill: '八音盒',
+      quote: '✦ “Blue bird singing in the tree · 倒数三二一，向你奔赴”',
+      hint: '💡 想听丁当原唱？点击下方「＋ 添加本地歌曲」可立刻导入你的 Blue Bird.mp3 试听；把 MP3 发给我还能永久同步进线上网站！',
+      tempoMs: 490,
+      melody: [
+        // Tender lyrical G-major celesta/music-box ballad
+        587.33, 739.99, 783.99, 987.77, 880.00, 783.99, 739.99, null,
+        659.25, 783.99, 880.00, 987.77, 783.99, 659.25, 587.33, null,
+        587.33, 783.99, 987.77, 1174.66, 1108.73, 987.77, 880.00, 783.99,
+        659.25, 739.99, 783.99, 880.00, 783.99, 739.99, 587.33, null
+      ],
+      bass: [
+        392.00, null, null, null, 329.63, null, null, null,
+        261.63, null, null, null, 293.66, null, null, null,
+        392.00, null, null, null, 329.63, null, null, null,
+        261.63, null, 293.66, null, 392.00, null, null, null
+      ]
+    },
+    {
+      id: 'library-afternoon',
+      type: 'synth',
+      title: '图书馆午后 · 暖光八音盒',
+      artist: '内置轻音乐 · 我们的老地方',
+      badge: '序章旋律',
+      pill: '八音盒',
+      quote: '✦ “坐了一整个学期的老地方，藏着最安静的心动”',
+      tempoMs: 540,
+      melody: [
         523.25, 659.25, 783.99, 659.25, 698.46, 880.00, 783.99, null,
         698.46, 659.25, 587.33, 523.25, 587.33, 659.25, 523.25, null,
         523.25, 659.25, 783.99, 1046.50, 880.00, 783.99, 698.46, 659.25,
         587.33, 698.46, 659.25, 523.25, 587.33, 523.25, 440.00, null
-      ];
-      this.bass = [
+      ],
+      bass: [
         349.23, null, null, null, 293.66, null, null, null,
         233.08, null, null, null, 261.63, null, null, null,
         349.23, null, null, null, 293.66, null, null, null,
         233.08, null, 261.63, null, 349.23, null, null, null
-      ];
+      ]
+    },
+    {
+      id: 'harbin-waltz',
+      type: 'synth',
+      title: '哈尔滨初雪 · 温柔圆舞曲',
+      artist: '内置轻音乐 · 3/4 拍冬日星光',
+      badge: '冬日圆舞',
+      pill: '圆舞曲',
+      quote: '✦ “中央大街的晚风里，只要靠在一起就很温暖”',
+      tempoMs: 440,
+      melody: [
+        659.25, 783.99, 1046.50, 987.77, 880.00, 783.99,
+        698.46, 880.00, 783.99, 659.25, 587.33, null,
+        523.25, 659.25, 783.99, 880.00, 987.77, 1046.50,
+        987.77, 880.00, 783.99, 659.25, 523.25, null
+      ],
+      bass: [
+        261.63, 392.00, 392.00, 293.66, 440.00, 440.00,
+        220.00, 329.63, 329.63, 246.94, 392.00, 392.00,
+        261.63, 392.00, 392.00, 349.23, 440.00, 440.00,
+        392.00, 493.88, 493.88, 261.63, 392.00, null
+      ]
+    }
+  ];
+
+  class UnifiedMusicPlayer {
+    constructor() {
+      this.tracks = [...BUILTIN_SYNTH_TRACKS];
+      this.currentIndex = 0;
+      this.isPlaying = false;
+      this.volume = 0.75;
+
+      // Real HTML5 Audio element for MP3/M4A tracks
+      this.audio = new Audio();
+      this.audio.preload = 'metadata';
+      this.audio.volume = this.volume;
+
+      // Web Audio synth state
+      this.ctx = null;
+      this.synthTimer = null;
+      this.stepIndex = 0;
+
+      this.listeners = new Set();
+      this.bindAudioEvents();
+    }
+
+    onChange(cb) {
+      this.listeners.add(cb);
+    }
+
+    emit() {
+      this.listeners.forEach((cb) => cb(this));
+    }
+
+    get currentTrack() {
+      return this.tracks[this.currentIndex] || this.tracks[0];
+    }
+
+    bindAudioEvents() {
+      this.audio.addEventListener('timeupdate', () => this.emit());
+      this.audio.addEventListener('loadedmetadata', () => this.emit());
+      this.audio.addEventListener('ended', () => {
+        this.next(true);
+      });
+      this.audio.addEventListener('error', () => {
+        if (this.currentTrack && this.currentTrack.type === 'audio') {
+          this.isPlaying = false;
+          this.emit();
+        }
+      });
     }
 
     ensureContext() {
@@ -220,10 +318,11 @@
       return this.ctx;
     }
 
-    playBellNote(freq, volume = 0.055, duration = 1.9) {
+    playBellNote(freq, baseVol = 0.06, duration = 1.9) {
       const ctx = this.ensureContext();
       if (!ctx || !freq) return;
 
+      const volume = Math.max(0.0001, baseVol * (this.volume / 0.75));
       const now = ctx.currentTime;
       const osc = ctx.createOscillator();
       const harmonic = ctx.createOscillator();
@@ -241,7 +340,7 @@
       gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
 
       harmonicGain.gain.setValueAtTime(0.0001, now);
-      harmonicGain.gain.linearRampToValueAtTime(volume * 0.22, now + 0.015);
+      harmonicGain.gain.linearRampToValueAtTime(volume * 0.2, now + 0.014);
       harmonicGain.gain.exponentialRampToValueAtTime(0.0001, now + duration * 0.65);
 
       osc.connect(gain);
@@ -258,45 +357,157 @@
     playChime() {
       if (!this.isPlaying) return;
       [659.25, 783.99, 1046.5].forEach((freq, i) => {
-        setTimeout(() => this.playBellNote(freq, 0.045, 1.2), i * 95);
+        setTimeout(() => this.playBellNote(freq, 0.04, 1.15), i * 90);
       });
     }
 
-    toggle() {
-      if (this.isPlaying) {
-        this.stop();
-        return false;
+    stopAllInternal() {
+      if (this.synthTimer) {
+        clearTimeout(this.synthTimer);
+        this.synthTimer = null;
       }
-      this.start();
-      return true;
+      if (!this.audio.paused) {
+        this.audio.pause();
+      }
     }
 
-    start() {
+    startSynth(track) {
       const ctx = this.ensureContext();
       if (!ctx) return;
-      this.isPlaying = true;
       const tick = () => {
-        if (!this.isPlaying) return;
-        const mFreq = this.melody[this.stepIndex % this.melody.length];
-        const bFreq = this.bass[this.stepIndex % this.bass.length];
+        if (!this.isPlaying || this.currentTrack !== track) return;
+        const mFreq = track.melody[this.stepIndex % track.melody.length];
+        const bFreq = track.bass[this.stepIndex % track.bass.length];
         if (mFreq) this.playBellNote(mFreq, 0.055, 2.0);
-        if (bFreq) this.playBellNote(bFreq, 0.03, 2.6);
+        if (bFreq) this.playBellNote(bFreq, 0.03, 2.5);
         this.stepIndex += 1;
-        this.timer = setTimeout(tick, 540);
+        this.synthTimer = setTimeout(tick, track.tempoMs || 520);
       };
       tick();
     }
 
-    stop() {
+    play() {
+      const track = this.currentTrack;
+      if (!track) return;
+      this.stopAllInternal();
+      this.isPlaying = true;
+
+      if (track.type === 'audio') {
+        if (this.audio.src !== new URL(track.src, window.location.href).href) {
+          this.audio.src = track.src;
+        }
+        this.audio.volume = this.volume;
+        const playPromise = this.audio.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+          playPromise.catch(() => {
+            this.isPlaying = false;
+            this.emit();
+          });
+        }
+      } else {
+        this.startSynth(track);
+      }
+      this.emit();
+    }
+
+    pause() {
       this.isPlaying = false;
-      if (this.timer) {
-        clearTimeout(this.timer);
-        this.timer = null;
+      this.stopAllInternal();
+      this.emit();
+    }
+
+    togglePlay() {
+      if (this.isPlaying) {
+        this.pause();
+      } else {
+        this.play();
+      }
+      return this.isPlaying;
+    }
+
+    selectTrack(index, autoPlay = true) {
+      if (index < 0 || index >= this.tracks.length) return;
+      const wasPlaying = this.isPlaying;
+      this.stopAllInternal();
+      this.currentIndex = index;
+      this.stepIndex = 0;
+
+      const track = this.currentTrack;
+      if (track.type === 'audio') {
+        this.audio.src = track.src;
+        this.audio.currentTime = 0;
+      }
+
+      if (autoPlay || wasPlaying) {
+        this.play();
+      } else {
+        this.isPlaying = false;
+        this.emit();
+      }
+    }
+
+    next(autoPlay = true) {
+      const nextIdx = (this.currentIndex + 1) % this.tracks.length;
+      this.selectTrack(nextIdx, autoPlay);
+    }
+
+    prev(autoPlay = true) {
+      const prevIdx = (this.currentIndex - 1 + this.tracks.length) % this.tracks.length;
+      this.selectTrack(prevIdx, autoPlay);
+    }
+
+    setVolume(v) {
+      this.volume = Math.min(1, Math.max(0, v));
+      this.audio.volume = this.volume;
+    }
+
+    seekPercent(pct) {
+      const track = this.currentTrack;
+      if (!track || track.type !== 'audio' || !this.audio.duration) return;
+      this.audio.currentTime = (pct / 100) * this.audio.duration;
+      this.emit();
+    }
+
+    prependAudioTracks(newTracks, autoSelectFirst = false) {
+      if (!newTracks.length) return;
+      this.tracks = [...newTracks, ...this.tracks];
+      if (autoSelectFirst) {
+        this.selectTrack(0, true);
+      } else {
+        this.currentIndex = 0;
+        this.emit();
+      }
+    }
+
+    async loadManifest() {
+      try {
+        const res = await fetch('audio/manifest.json', { cache: 'no-cache' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && Array.isArray(data.tracks) && data.tracks.length > 0) {
+          const remoteTracks = data.tracks
+            .filter((t) => t && t.src)
+            .map((t, idx) => ({
+              id: t.id || `remote-${idx}`,
+              type: 'audio',
+              title: t.title || '浪漫歌曲',
+              artist: t.artist || '专属歌单',
+              badge: t.badge || '原唱歌曲',
+              pill: '原唱',
+              quote: t.quote || '✦ “与你一起听过的旋律，都是最甜的纪念”',
+              src: t.src
+            }));
+          if (remoteTracks.length > 0) {
+            this.prependAudioTracks(remoteTracks, false);
+          }
+        }
+      } catch {
+        // Offline file:// preview or empty manifest — gracefully keep built-in music boxes
       }
     }
   }
 
-  const musicBox = new RomanticMusicBox();
+  const musicBox = new UnifiedMusicPlayer();
 
   /* ------------------------------------------------------------------------
      3. Full-Screen Dynamic Canvas Background (Sakura / Snow / Starlight + Fireworks)
@@ -649,7 +860,7 @@
 
   // Gentle click petal/heart bloom on non-button backgrounds
   document.addEventListener('click', (e) => {
-    if (e.target.closest('button, a, .lightbox, .paper-note-wrapper, .envelope')) return;
+    if (e.target.closest('button, a, label, input, .lightbox, .paper-note-wrapper, .envelope, .music-drawer')) return;
     spawnClickBurst(e.clientX, e.clientY, 8);
   });
 
@@ -675,12 +886,194 @@
 
   const musicToggle = document.getElementById('musicToggle');
   const musicLabel = document.getElementById('musicLabel');
+  const musicDrawer = document.getElementById('musicDrawer');
+  const musicDrawerClose = document.getElementById('musicDrawerClose');
+  const musicModeBadge = document.getElementById('musicModeBadge');
+  const musicTrackTitle = document.getElementById('musicTrackTitle');
+  const musicTrackArtist = document.getElementById('musicTrackArtist');
+  const musicLyricQuote = document.getElementById('musicLyricQuote');
+  const musicCurrentTime = document.getElementById('musicCurrentTime');
+  const musicDuration = document.getElementById('musicDuration');
+  const musicSeek = document.getElementById('musicSeek');
+  const musicPlayBtn = document.getElementById('musicPlayBtn');
+  const musicPrevBtn = document.getElementById('musicPrevBtn');
+  const musicNextBtn = document.getElementById('musicNextBtn');
+  const musicVolume = document.getElementById('musicVolume');
+  const musicStatusTip = document.getElementById('musicStatusTip');
+  const musicPlaylist = document.getElementById('musicPlaylist');
+  const musicFileInput = document.getElementById('musicFileInput');
+
+  function formatAudioTime(sec) {
+    if (!Number.isFinite(sec) || sec < 0) return '0:00';
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return `${m}:${String(s).padStart(2, '0')}`;
+  }
+
+  function renderMusicPlayerUI() {
+    const track = musicBox.currentTrack;
+    if (!track) return;
+
+    if (musicToggle) {
+      musicToggle.classList.toggle('is-playing', musicBox.isPlaying);
+    }
+    if (musicDrawer) {
+      musicDrawer.classList.toggle('is-playing', musicBox.isPlaying);
+    }
+    if (musicLabel) {
+      musicLabel.textContent = musicBox.isPlaying ? '播放中' : '音乐盒';
+    }
+    if (musicModeBadge) musicModeBadge.textContent = track.badge || '浪漫歌单';
+    if (musicTrackTitle) musicTrackTitle.textContent = track.title;
+    if (musicTrackArtist) musicTrackArtist.textContent = track.artist;
+    if (musicLyricQuote) musicLyricQuote.textContent = track.quote || '';
+
+    if (track.type === 'audio') {
+      const cur = musicBox.audio.currentTime || 0;
+      const dur = musicBox.audio.duration || 0;
+      if (musicCurrentTime) musicCurrentTime.textContent = formatAudioTime(cur);
+      if (musicDuration) musicDuration.textContent = dur ? formatAudioTime(dur) : '--:--';
+      if (musicSeek) {
+        musicSeek.disabled = !dur;
+        musicSeek.value = dur ? String(Math.min(100, (cur / dur) * 100)) : '0';
+      }
+    } else {
+      if (musicCurrentTime) musicCurrentTime.textContent = musicBox.isPlaying ? '♪' : '0:00';
+      if (musicDuration) musicDuration.textContent = '循环';
+      if (musicSeek) {
+        musicSeek.disabled = true;
+        musicSeek.value = musicBox.isPlaying ? '100' : '0';
+      }
+    }
+
+    if (musicStatusTip) {
+      if (track.hint) {
+        musicStatusTip.textContent = track.hint;
+        musicStatusTip.hidden = false;
+      } else {
+        musicStatusTip.hidden = true;
+      }
+    }
+
+    if (musicPlaylist) {
+      musicPlaylist.innerHTML = '';
+      musicBox.tracks.forEach((item, idx) => {
+        const li = document.createElement('li');
+        const active = idx === musicBox.currentIndex;
+        li.innerHTML = `
+          <button type="button" class="playlist-item ${active ? 'is-active' : ''}" data-track-idx="${idx}" role="option" aria-selected="${active}">
+            <span class="playlist-item-info">
+              <span class="playlist-item-title">${item.title}</span>
+              <span class="playlist-item-sub">${item.artist}</span>
+            </span>
+            <span class="playlist-item-pill">${active && musicBox.isPlaying ? '播放中' : (item.pill || '歌曲')}</span>
+          </button>
+        `;
+        musicPlaylist.appendChild(li);
+      });
+    }
+  }
+
+  function setDrawerOpen(open) {
+    if (!musicDrawer || !musicToggle) return;
+    musicDrawer.classList.toggle('is-open', open);
+    musicDrawer.setAttribute('aria-hidden', String(!open));
+    musicToggle.setAttribute('aria-expanded', String(open));
+  }
+
+  musicBox.onChange(renderMusicPlayerUI);
+  renderMusicPlayerUI();
+  musicBox.loadManifest();
+
   if (musicToggle) {
-    musicToggle.addEventListener('click', () => {
-      const playing = musicBox.toggle();
-      musicToggle.classList.toggle('is-playing', playing);
-      musicToggle.setAttribute('aria-pressed', String(playing));
-      if (musicLabel) musicLabel.textContent = playing ? '播放中' : '音乐盒';
+    musicToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = !musicDrawer.classList.contains('is-open');
+      setDrawerOpen(willOpen);
+    });
+  }
+
+  if (musicDrawer) {
+    musicDrawer.addEventListener('click', (e) => {
+      e.stopPropagation();
+    });
+  }
+
+  if (musicDrawerClose) {
+    musicDrawerClose.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setDrawerOpen(false);
+    });
+  }
+
+  document.addEventListener('click', (e) => {
+    if (!musicDrawer || !musicDrawer.classList.contains('is-open')) return;
+    if (e.target.closest('#musicDrawer') || e.target.closest('#musicToggle')) return;
+    setDrawerOpen(false);
+  });
+
+  if (musicPlayBtn) {
+    musicPlayBtn.addEventListener('click', () => {
+      musicBox.togglePlay();
+    });
+  }
+
+  if (musicPrevBtn) {
+    musicPrevBtn.addEventListener('click', () => musicBox.prev(true));
+  }
+
+  if (musicNextBtn) {
+    musicNextBtn.addEventListener('click', () => musicBox.next(true));
+  }
+
+  if (musicSeek) {
+    musicSeek.addEventListener('input', () => {
+      musicBox.seekPercent(Number(musicSeek.value));
+    });
+  }
+
+  if (musicVolume) {
+    musicVolume.addEventListener('input', () => {
+      musicBox.setVolume(Number(musicVolume.value) / 100);
+    });
+  }
+
+  if (musicPlaylist) {
+    musicPlaylist.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const btn = e.target.closest('[data-track-idx]');
+      if (!btn) return;
+      const idx = Number(btn.dataset.trackIdx);
+      if (idx === musicBox.currentIndex) {
+        musicBox.togglePlay();
+      } else {
+        musicBox.selectTrack(idx, true);
+      }
+    });
+  }
+
+  if (musicFileInput) {
+    musicFileInput.addEventListener('change', () => {
+      const files = Array.from(musicFileInput.files || []);
+      if (!files.length) return;
+      const uploadedTracks = files.map((file, i) => {
+        const cleanName = file.name.replace(/\.[^.]+$/, '');
+        const isBlueBird = /blue\s*bird/i.test(cleanName);
+        return {
+          id: `local-${Date.now()}-${i}`,
+          type: 'audio',
+          title: isBlueBird ? 'Blue Bird' : cleanName,
+          artist: isBlueBird ? '丁当 · 《半是蜜糖半是伤》OST（本地导入）' : '本地导入歌曲',
+          badge: '本地歌曲',
+          pill: '原唱',
+          quote: isBlueBird
+            ? '✦ “Blue bird singing in the tree · 倒数三二一，向你奔赴”'
+            : '✦ “这一刻的旋律，属于我们的一周年 ♡”',
+          src: URL.createObjectURL(file)
+        };
+      });
+      musicBox.prependAudioTracks(uploadedTracks, true);
+      musicFileInput.value = '';
     });
   }
 
