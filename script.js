@@ -299,9 +299,9 @@
       }
     }
 
-    getBilibiliUrl(bvid, autoPlay = true) {
-      const cacheBust = autoPlay ? `&t=${Date.now() % 100000}` : '';
-      return `https://player.bilibili.com/player.html?bvid=${encodeURIComponent(bvid)}&page=1&danmaku=0&high_quality=1&autoplay=${autoPlay ? 1 : 0}${cacheBust}`;
+    getBilibiliUrl(bvid, autoPlay = true, loopPass = 0) {
+      const loopTag = loopPass > 0 ? `&loop_pass=${loopPass}` : '';
+      return `https://player.bilibili.com/player.html?bvid=${encodeURIComponent(bvid)}&page=1&t=0&danmaku=0&high_quality=1&autoplay=${autoPlay ? 1 : 0}&muted=0${loopTag}`;
     }
 
     stopNativeAudio() {
@@ -851,12 +851,15 @@
 
   let musicActivated = false;
 
+  let loopPassCount = 0;
+
   function scheduleBilibiliLoop(track) {
     musicBox.clearLoopTimer();
     if (!track || track.type !== 'bilibili' || !musicBox.isPlaying || !track.durationSec) return;
     musicBox.loopTimer = setTimeout(() => {
       if (musicBox.currentTrack === track && musicBox.isPlaying && musicEmbedFrame) {
-        musicEmbedFrame.src = musicBox.getBilibiliUrl(track.bvid, true);
+        loopPassCount += 1;
+        musicEmbedFrame.src = musicBox.getBilibiliUrl(track.bvid, true, loopPassCount);
         scheduleBilibiliLoop(track);
       }
     }, (track.durationSec + 2) * 1000);
