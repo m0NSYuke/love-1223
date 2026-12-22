@@ -35,9 +35,9 @@
 
   /* Typography */
   --font-serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
-  --font-sans: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-  --font-hand: "Ma Shan Zheng", "Long Cang", "KaiTi", "STKaiti", cursive;
-  --font-letter: "Long Cang", "Caveat", "Ma Shan Zheng", "KaiTi", "STKaiti", cursive;
+  --font-sans: "ZCOOL XiaoWei", "LXGW WenKai Screen", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-hand: "Ma Shan Zheng", "LXGW WenKai Screen", "KaiTi", "STKaiti", cursive;
+  --font-letter: "LXGW WenKai Screen", "Caveat", "KaiTi", "STKaiti", cursive;
 
   /* Radii & Layout */
   --radius-sm: 12px;
@@ -2570,19 +2570,19 @@ main, header, footer {
 
 .letter-salutation {
   font-family: var(--font-letter);
-  font-size: 1.85rem;
+  font-size: 1.52rem;
   font-weight: 400;
   color: var(--rose-deep);
-  margin-bottom: 0.85rem;
-  letter-spacing: 0.05em;
+  margin-bottom: 0.75rem;
+  letter-spacing: 0.04em;
 }
 
 .letter-body-handwritten p {
   font-family: var(--font-letter);
-  font-size: 1.42rem;
+  font-size: 1.15rem;
   font-weight: 400;
-  color: #4a3339;
-  margin-bottom: 1.2rem;
+  color: #463036;
+  margin-bottom: 1.1rem;
   text-indent: 2em;
   line-height: 44px;
   letter-spacing: 0.04em;
@@ -2605,14 +2605,14 @@ main, header, footer {
 
 .sig-line {
   font-family: var(--font-letter);
-  font-size: 1.65rem;
+  font-size: 1.38rem;
   color: var(--rose-deep);
   letter-spacing: 0.05em;
 }
 
 .sig-date {
   font-family: var(--font-letter);
-  font-size: 1.15rem;
+  font-size: 1rem;
   color: var(--ink-muted);
 }
 
@@ -2984,16 +2984,16 @@ main, header, footer {
   }
 
   .letter-salutation {
-    font-size: 1.62rem;
+    font-size: 1.36rem;
   }
 
   .letter-body-handwritten p {
-    font-size: 1.24rem;
+    font-size: 1.04rem;
     line-height: 38px;
   }
 
   .sig-line {
-    font-size: 1.3rem;
+    font-size: 1.18rem;
   }
 
   .letter-paper {
