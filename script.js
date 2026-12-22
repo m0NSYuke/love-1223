@@ -1053,10 +1053,10 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. Live 1st Anniversary Timer (Since 2025.12.23)
+     5. Live 1st Anniversary Timer (China Standard Time · UTC+8, Since 2025.12.23)
   ------------------------------------------------------------------------ */
-  const START_DATE = new Date(2025, 11, 23, 0, 0, 0); // 2025-12-23 local midnight
-  const ONE_YEAR_DATE = new Date(2026, 11, 23, 0, 0, 0); // 2026-12-23
+  const START_DATE_MS = Date.parse('2025-12-23T00:00:00+08:00');
+  const ONE_YEAR_DATE_MS = Date.parse('2026-12-23T00:00:00+08:00');
 
   const daysEl = document.getElementById('daysNum');
   const hoursEl = document.getElementById('hoursNum');
@@ -1070,8 +1070,8 @@
   }
 
   function updateLoveTimer() {
-    const now = new Date();
-    const diffMs = Math.max(0, now.getTime() - START_DATE.getTime());
+    const nowMs = Date.now();
+    const diffMs = Math.max(0, nowMs - START_DATE_MS);
 
     const totalSeconds = Math.floor(diffMs / 1000);
     const days = Math.floor(totalSeconds / 86400);
@@ -1084,17 +1084,23 @@
     if (minsEl) minsEl.textContent = pad2(mins);
     if (secsEl) secsEl.textContent = pad2(secs);
 
-    const totalYearMs = ONE_YEAR_DATE.getTime() - START_DATE.getTime();
+    const totalYearMs = ONE_YEAR_DATE_MS - START_DATE_MS;
     const ratio = Math.min(100, Math.max(2, (diffMs / totalYearMs) * 100));
     if (progressFillEl) {
       progressFillEl.style.width = `${ratio.toFixed(1)}%`;
     }
 
     if (statusTagEl) {
-      const remainingMs = ONE_YEAR_DATE.getTime() - now.getTime();
+      const remainingMs = ONE_YEAR_DATE_MS - nowMs;
       if (remainingMs > 0) {
-        const daysLeft = Math.ceil(remainingMs / 86400000);
-        statusTagEl.textContent = `距一周年纪念日还有 ${daysLeft} 天 ♡`;
+        if (remainingMs < 86400000) {
+          const remHours = Math.floor(remainingMs / 3600000);
+          const remMins = Math.floor((remainingMs % 3600000) / 60000);
+          statusTagEl.textContent = `距一周年纪念日还有 ${remHours} 时 ${pad2(remMins)} 分 ♡`;
+        } else {
+          const daysLeft = Math.ceil(remainingMs / 86400000);
+          statusTagEl.textContent = `距一周年纪念日还有 ${daysLeft} 天 ♡`;
+        }
       } else if (days === 365) {
         statusTagEl.textContent = '🎉 今天是一周年纪念日快乐 ♡';
       } else {
