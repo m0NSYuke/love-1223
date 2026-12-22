@@ -940,10 +940,6 @@
     if (withMusic) {
       musicActivated = true;
       musicBox.startAutoplayLoop();
-      // For cross-origin Bilibili embeds, open the player drawer right away so mobile users can tap ▶ effortlessly
-      if (musicBox.currentTrack && musicBox.currentTrack.type === 'bilibili') {
-        setDrawerOpen(true);
-      }
       spawnFireworkExplosion(width * 0.5, height * 0.32);
     }
   }
