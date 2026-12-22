@@ -246,8 +246,10 @@
       this.volume = 0.8;
 
       this.audio = new Audio();
-      this.audio.preload = 'metadata';
+      this.audio.preload = 'auto';
       this.audio.loop = true; // Native single-track seamless loop
+      this.audio.setAttribute('playsinline', '');
+      this.audio.setAttribute('webkit-playsinline', '');
       this.audio.volume = this.volume;
 
       this.listeners = new Set();
@@ -267,6 +269,16 @@
     }
 
     bindAudioEvents() {
+      this.audio.addEventListener('playing', () => {
+        this.isPlaying = true;
+        this.emit();
+      });
+      this.audio.addEventListener('pause', () => {
+        if (this.currentTrack && this.currentTrack.type === 'audio') {
+          this.isPlaying = false;
+          this.emit();
+        }
+      });
       this.audio.addEventListener('timeupdate', () => this.emit());
       this.audio.addEventListener('loadedmetadata', () => this.emit());
       this.audio.addEventListener('error', () => {
@@ -396,6 +408,12 @@
         this.selectTrack(0, true);
       } else {
         this.currentIndex = 0;
+        // Preload first native audio track immediately so mobile click-to-play is synchronous & instant
+        const first = this.tracks[0];
+        if (first && first.type === 'audio') {
+          this.audio.src = first.src;
+          this.audio.load();
+        }
         this.emit();
       }
     }
@@ -957,6 +975,13 @@
       dismissWelcome(false);
     });
   }
+
+  // WeChat in-app browser bridge hook for reliable native audio unlock
+  document.addEventListener('WeixinJSBridgeReady', () => {
+    if (musicActivated && musicBox.currentTrack && musicBox.currentTrack.type === 'audio') {
+      musicBox.playNative();
+    }
+  }, false);
 
   musicBox.onChange(renderMusicPlayerUI);
   renderMusicPlayerUI();

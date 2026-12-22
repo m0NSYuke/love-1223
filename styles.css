@@ -37,6 +37,7 @@
   --font-serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
   --font-sans: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   --font-hand: "Ma Shan Zheng", "Long Cang", "KaiTi", "STKaiti", cursive;
+  --font-letter: "Long Cang", "Caveat", "Ma Shan Zheng", "KaiTi", "STKaiti", cursive;
 
   /* Radii & Layout */
   --radius-sm: 12px;
@@ -2535,58 +2536,67 @@ main, header, footer {
 }
 
 .envelope-container.is-opened .letter-sheet {
-  max-height: 1600px;
+  max-height: 4600px;
   opacity: 1;
   transform: translateY(0);
 }
 
 .letter-paper {
   text-align: left;
-  padding: 2.8rem 2.6rem;
+  padding: 2.8rem 2.7rem 2.5rem;
   border-radius: 24px;
-  background: linear-gradient(180deg, #fffefb 0%, #fffaf6 100%);
-  border: 1px solid rgba(232, 186, 198, 0.48);
+  background-color: #fffdfa;
+  background-image:
+    linear-gradient(90deg, transparent 0, transparent 28px, rgba(236, 152, 168, 0.22) 28px, rgba(236, 152, 168, 0.22) 29px, transparent 29px),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 43px,
+      rgba(227, 170, 184, 0.22) 43px,
+      rgba(227, 170, 184, 0.22) 44px
+    );
+  border: 1px solid rgba(232, 186, 198, 0.52);
   box-shadow: 0 24px 58px rgba(154, 102, 114, 0.14);
   position: relative;
 }
 
 .letter-top-ornament {
   text-align: center;
-  font-size: 0.82rem;
+  font-size: 0.84rem;
   color: var(--gold);
   letter-spacing: 0.12em;
   margin-bottom: 1.5rem;
 }
 
 .letter-salutation {
-  font-family: var(--font-serif);
-  font-size: 1.35rem;
-  color: var(--ink-primary);
-  margin-bottom: 1rem;
+  font-family: var(--font-letter);
+  font-size: 1.85rem;
+  font-weight: 400;
+  color: var(--rose-deep);
+  margin-bottom: 0.85rem;
+  letter-spacing: 0.05em;
 }
 
-.letter-paper p {
-  font-size: 0.98rem;
-  color: var(--ink-secondary);
-  margin-bottom: 1.05rem;
+.letter-body-handwritten p {
+  font-family: var(--font-letter);
+  font-size: 1.42rem;
+  font-weight: 400;
+  color: #4a3339;
+  margin-bottom: 1.2rem;
   text-indent: 2em;
-  line-height: 1.9;
+  line-height: 44px;
+  letter-spacing: 0.04em;
 }
 
-.letter-closing-highlight {
-  text-indent: 0 !important;
-  text-align: center;
-  font-family: var(--font-serif);
-  font-size: 1.08rem !important;
-  color: var(--rose-deep) !important;
-  padding: 1.15rem;
+.letter-ending-para {
+  padding: 0.7rem 1.05rem;
   border-radius: 16px;
-  background: var(--rose-soft);
-  margin-top: 1.5rem !important;
+  background: rgba(253, 232, 238, 0.42);
+  border: 1px dashed rgba(232, 150, 172, 0.35);
 }
 
 .letter-signature {
-  margin-top: 1.8rem;
+  margin-top: 1.9rem;
   text-align: right;
   display: flex;
   flex-direction: column;
@@ -2594,13 +2604,15 @@ main, header, footer {
 }
 
 .sig-line {
-  font-family: var(--font-hand);
-  font-size: 1.45rem;
-  color: var(--ink-primary);
+  font-family: var(--font-letter);
+  font-size: 1.65rem;
+  color: var(--rose-deep);
+  letter-spacing: 0.05em;
 }
 
 .sig-date {
-  font-size: 0.82rem;
+  font-family: var(--font-letter);
+  font-size: 1.15rem;
   color: var(--ink-muted);
 }
 
@@ -2969,6 +2981,30 @@ main, header, footer {
   .exam-celebration-card,
   .letter-paper {
     padding: 2rem 1.35rem;
+  }
+
+  .letter-salutation {
+    font-size: 1.62rem;
+  }
+
+  .letter-body-handwritten p {
+    font-size: 1.24rem;
+    line-height: 38px;
+  }
+
+  .sig-line {
+    font-size: 1.3rem;
+  }
+
+  .letter-paper {
+    background-image:
+      repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 37px,
+        rgba(227, 170, 184, 0.22) 37px,
+        rgba(227, 170, 184, 0.22) 38px
+      );
   }
 
   .postcard-body {
